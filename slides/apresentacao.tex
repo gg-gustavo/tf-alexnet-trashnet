@@ -1,0 +1,187 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[main=portuguese]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+
+\graphicspath{{../results/figures/}}
+
+% Figura com fallback enquanto os resultados não existem
+\newcommand{\FigIf}[2][width=0.85\textwidth,height=0.62\textheight,keepaspectratio]{%
+  \IfFileExists{#2}{\includegraphics[#1]{#2}}{%
+    \fbox{\parbox[c][5.2cm][c]{0.8\textwidth}{\centering\small\textcolor{red}{[Figura pendente: \texttt{#2}]}}}}}
+
+\title[AlexNet -- TrashNet]{Estudo Experimental da AlexNet na Classificação de Lixo Reciclável}
+\subtitle{Trabalho Final -- Visão Computacional}
+\author{Gustavo Gabriel Ripka \and Arthur Barreto Godoi}
+\institute{Departamento de Informática \\ Universidade Federal do Paraná -- UFPR}
+\date{Dezembro de 2026}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Motivação}
+  \begin{itemize}
+    \item Triagem manual de recicláveis: lenta, cara e sujeita a erro
+    \item Classificação automática de material em esteiras de triagem $\Rightarrow$
+          mais recuperação de recicláveis, menos contaminação
+    \item 2012: AlexNet vence a ImageNet e inaugura a era das CNNs profundas
+  \end{itemize}
+  \vspace{0.4cm}
+  \begin{block}{Pergunta central}
+    Em uma base pequena (TrashNet), treinar a AlexNet do zero vale a pena
+    comparado a reaproveitar pesos da ImageNet?
+  \end{block}
+\end{frame}
+
+\begin{frame}{Objetivo e escopo}
+  \begin{itemize}
+    \item Estudo experimental da AlexNet na classificação de resíduos (6 classes)
+    \item \textbf{3 estratégias de treinamento:} do zero, congelado (transfer
+          learning), fine-tuning parcial
+    \item \textbf{Ablação:} dropout $\times$ batch normalization
+    \item \textbf{Robustez:} ruído, desfoque, rotação, iluminação, oclusão
+    \item \textbf{Interpretação:} filtros, mapas de ativação, Grad-CAM, t-SNE
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Dataset: TrashNet}
+  \begin{columns}
+    \column{0.55\textwidth}
+    \begin{itemize}
+      \item $\approx$ 2.500 imagens, fundo de tabuleiro branco
+      \item 6 classes: \textit{cardboard}, \textit{glass}, \textit{metal},
+            \textit{paper}, \textit{plastic}, \textit{trash}
+      \item Desbalanceado $\Rightarrow$ F1-macro como métrica primária
+      \item Split estratificado 70/15/15 (semente fixa)
+    \end{itemize}
+    \column{0.4\textwidth}
+    \FigIf[width=\textwidth,height=0.62\textheight,keepaspectratio]{dataset_examples.png}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Arquitetura: AlexNet}
+  \begin{center}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Bloco} & \textbf{Camadas} & \textbf{Função} \\
+    \midrule
+    Features & 5 conv + ReLU + max-pool & extrai texturas/formas \\
+    Classifier & 3 densas (4096--4096--6) & decide a classe \\
+    Regularização & dropout (0,5) + augmentation & combate overfitting \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item Aprox. 61 M de parâmetros, entrada $224 \times 224 \times 3$
+    \item Saída adaptada: última densa com 6 classes
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Estratégias de treinamento}
+  \begin{center}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Tag} & \textbf{Pesos iniciais} & \textbf{Treinável} \\
+    \midrule
+    \texttt{frozen}   & ImageNet   & só o classificador \\
+    \texttt{finetune} & ImageNet   & último bloco conv + classificador (lr $10\times$ menor) \\
+    \texttt{scratch}  & aleatório  & rede inteira \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item Hipótese (Yosinski et al., 2014): primeiras camadas são genéricas e
+          transferem entre tarefas
+    \item Adam, mini-batches de 32, early stopping (paciência 4)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Resultados: comparação das estratégias}
+  \begin{columns}
+    \column{0.5\textwidth}
+    \begin{center}\small
+    \begin{tabular}{@{}lcc@{}}
+      \toprule
+      \textbf{Tag} & \textbf{Acc (\%)} & \textbf{F1-macro} \\
+      \midrule
+      \texttt{frozen}   & XX,X & X,XXX \\
+      \texttt{finetune} & XX,X & X,XXX \\
+      \texttt{scratch}  & XX,X & X,XXX \\
+      \bottomrule
+    \end{tabular}
+    \end{center}
+    \column{0.45\textwidth}
+    \FigIf[width=\textwidth,height=0.55\textheight,keepaspectratio]{curves_comparison.png}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Resultados: erro por classe}
+  \FigIf[width=0.8\textwidth]{confusion_best.png}
+  \vspace{0.2cm}
+  % TODO: comentário principal (classes confundidas, ex. paper x cardboard)
+\end{frame}
+
+\begin{frame}{Ablação}
+  \begin{itemize}
+    \item \texttt{scratch\_nodropout}: remover dropout $\Rightarrow$ XX,X\%
+          (efeito no overfitting?)
+    \item \texttt{scratch\_batchnorm}: inserir batch norm $\Rightarrow$ XX,X\%
+          (convergência mais rápida?)
+  \end{itemize}
+  \vspace{0.3cm}
+  % TODO: conclusão da ablação em uma frase
+\end{frame}
+
+\begin{frame}{Robustez}
+  \FigIf[width=0.78\textwidth]{robustness_table.png}
+  \vspace{0.2cm}
+  % TODO: perturbação mais crítica; oclusão x iluminação
+\end{frame}
+
+\begin{frame}{Interpretação: o que a rede olha?}
+  \begin{columns}
+    \column{0.32\textwidth}\centering\FigIf[width=\textwidth]{interp/filters.png}\\[2pt]\tiny Filtros 1ª conv
+    \column{0.32\textwidth}\centering\FigIf[width=\textwidth]{interp/grad_cam_1.png}\\[2pt]\tiny Grad-CAM
+    \column{0.32\textwidth}\centering\FigIf[width=\textwidth]{interp/tsne.png}\\[2pt]\tiny t-SNE
+  \end{columns}
+  \vspace{0.2cm}
+  % TODO: comentário ligando ativações às confusões
+\end{frame}
+
+\begin{frame}{Conclusões}
+  \begin{itemize}
+    % TODO: preencher com resultados finais
+    \item Transfer learning supera o treino do zero em base pequena
+    \item Dropout foi essencial; batch norm acelera mas não compensa dados
+    \item Modelo é estável a iluminação, sensível a oclusão central
+    \item Grad-CAM mostra foco na textura do material, não no fundo
+  \end{itemize}
+  \vspace{0.3cm}
+  \begin{center}
+    \small Código e resultados: \texttt{github.com/gg-gustavo/tf-alexnet-trashnet}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Referências}
+  \tiny
+  \begin{itemize}
+    \item Krizhevsky, Sutskever, Hinton. ImageNet Classification with Deep CNNs. NIPS 2012.
+    \item Simonyan, Zisserman. Very Deep Convolutional Networks (VGG). ICLR 2015.
+    \item Yang, Thung. Classification of Trash for Recyclability Status. Stanford CS229, 2016.
+    \item Yosinski et al. How Transferable Are Features in Deep Neural Networks? NIPS 2014.
+    \item Selvaraju et al. Grad-CAM. ICCV 2017.
+    \item van der Maaten, Hinton. Visualizing Data using t-SNE. JMLR 2008.
+  \end{itemize}
+\end{frame}
+
+\end{document}

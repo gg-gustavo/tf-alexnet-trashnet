@@ -1,0 +1,279 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[main=portuguese,provide=*]{babel}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../results/figures/}}
+
+\input{numeros}
+
+% Macro de figura com fallback (arquivo ainda não gerado -> caixa de aviso)
+\newcommand{\FigIfExists}[3][width=0.9\linewidth]{%
+  \IfFileExists{#2}{\includegraphics[#1]{#2}}{%
+    \fbox{\parbox[c][4.5cm][c]{0.85\linewidth}{\centering \textcolor{red}{Figura pendente: \texttt{#2}}}%
+    \captionsetup{skip=2pt}}}%
+}
+
+\begin{document}
+
+\title{Estudo Experimental da AlexNet Aplicada à Classificação de Lixo Reciclável}
+
+\author{
+    \IEEEauthorblockN{
+        \begin{tabular}{c}
+            Gustavo Gabriel Ripka \\
+            GRR20203935
+        \end{tabular}
+        \qquad \qquad
+        \begin{tabular}{c}
+            Arthur Barreto Godoi \\
+            GRR20224377
+        \end{tabular}
+    }
+    \vspace{0.2cm}
+    \IEEEauthorblockA{
+        \textit{Departamento de Informática} \\
+        \textit{Universidade Federal do Paraná -- UFPR}\\
+        Curitiba, Brasil
+    }
+}
+
+\maketitle
+
+\begin{abstract}
+% TODO: revisar números após experimentos
+Redes neurais convolucionais profundas revolucionaram a classificação de imagens a partir da AlexNet, vencedora da competição ImageNet em 2012. Este trabalho apresenta um estudo experimental da AlexNet aplicada à classificação de resíduos sólidos recicláveis, utilizando o conjunto de dados TrashNet, com seis classes (papelão, vidro, metal, papel, plástico e resíduo geral). Foram comparadas três estratégias de treinamento: rede inicializada aleatoriamente e treinada do zero, transfer learning com camadas convolucionais congeladas e fine-tuning parcial dos pesos pré-treinados na ImageNet. Os modelos foram avaliados por acurácia, F1-macro e matrizes de confusão, com protocolo de split estratificado 70/15/15. Adicionalmente, realizou-se um estudo de ablação (remoção do \textit{dropout} e inserção de \textit{batch normalization}), testes de robustez frente a ruído, desfoque, rotação, variação de iluminação e oclusão, além de visualizações de filtros, mapas de ativação, Grad-CAM e t-SNE. O melhor modelo alcançou acurácia de \ResBestAcc\% no conjunto de teste, indicando que a reutilização de características da ImageNet é mais eficaz do que o treinamento do zero em bases pequenas. Código, resultados e dados de reprodução estão disponíveis em \url{https://github.com/gg-gustavo/tf-alexnet-trashnet}.
+\end{abstract}
+
+\begin{IEEEkeywords}
+redes neurais convolucionais, AlexNet, transfer learning, classificação de imagens, resíduos sólidos, TrashNet, interpretabilidade.
+\end{IEEEkeywords}
+
+\section{Introdução}
+% Contextualizar: problema ambiental/geração de resíduos; automação da triagem;
+% CNNs surgem como solução; AlexNet como marco histórico; objetivo do trabalho.
+A triagem correta de resíduos sólidos é um gargalo operacional e ambiental da gestão
+de resíduos urbanos: grande parte do material reciclável é perdida ou contaminada por
+classificação manual lenta, custosa e suscetível a erro humano. Sistemas de visão
+computacional capazes de classificar automaticamente o tipo de material em esteiras
+de triagem podem aumentar a taxa de recuperação de recicláveis e reduzir contaminação
+dos lotes.
+
+O avanço prático dessa tarefa tem origem nas redes neurais convolucionais (CNNs). O
+marco divisor de águas foi a AlexNet~\cite{krizhevsky2012}, vencedora da ILSVRC 2012,
+que reduziu drasticamente o erro de classificação na ImageNet e consolidou a
+arquitetura \textit{convolução--ReLU--pooling--dropout} como base das CNNs modernas.
+Em bases de imagens pequenas, porém, treinar uma CNN do zero tende a sobreajustar;
+nesse cenário, o \textit{transfer learning}~\cite{yosinski2014} -- reaproveitar pesos
+pré-treinados em grandes bases como a ImageNet -- costuma superar o treinamento
+completo com menos dados e menos custo computacional.
+
+Este trabalho investiga empiricamente essa questão em um problema de classificação
+de lixo reciclável. Tomando a AlexNet como objeto de estudo, comparam-se três
+estratégias de treinamento -- do zero, com camadas convolucionais congeladas e com
+\textit{fine-tuning} parcial -- sobre o conjunto de dados
+TrashNet~\cite{yang2016trashnet}. Além do desempenho quantitativo, avalia-se a
+robustez dos modelos frente a perturbações realistas de captura de imagem e
+investiga-se, por meio de visualizações (filtros, mapas de ativação, Grad-CAM e
+t-SNE), \emph{o que} a rede aprende a olhar. As contribuições deste relatório são:
+
+\begin{itemize}
+  \item comparação controlada das três estratégias de treinamento da AlexNet em
+        TrashNet, com protocolo estratificado e métricas por classe;
+  \item estudo de ablação sobre componentes da arquitetura (\textit{dropout} e
+        \textit{batch normalization});
+  \item análise de robustez frente a ruído, desfoque, rotação, iluminação e oclusão;
+  \item interpretação visual das representações aprendidas, relacionando os mapas
+        de ativação aos erros de classificação observados.
+\end{itemize}
+
+\section{Trabalhos Relacionados}
+A AlexNet~\cite{krizhevsky2012} é composta por oito camadas treináveis: cinco
+convolucionais seguidas de \textit{max-pooling} e ReLU, e três camadas totalmente
+conectadas, com \textit{dropout} entre as duas últimas. Suas contribuições
+centrais -- ReLU no lugar de tangente hiperbólica, \textit{dropout} como
+regularização e aumento de dados -- seguem sendo referência para CNNs posteriores,
+como VGG~\cite{simonyan2015} e ResNet~\cite{he2016}, que aprofundaram a arquitetura
+em troca de mais custo de treinamento.
+
+Em bases pequenas, a literatura de transfer learning~\cite{yosinski2014} mostra que
+as primeiras camadas convolucionais aprendem filtros genéricos (bordas, texturas),
+reutilizáveis entre tarefas, enquanto as camadas finais são específicas. Isso
+justifica as duas variantes testadas neste trabalho: congelar o extrator de
+características e treinar apenas o classificador, ou liberar também o último bloco
+convolucional (\textit{fine-tuning} parcial) com taxa de aprendizado menor.
+
+O TrashNet~\cite{yang2016trashnet} é um conjunto de imagens de resíduos organizado
+em seis classes, construído para estudar a classificação automática de
+reciclabilidade. Trabalhos posteriores aplicaram CNNs ao mesmo problema
+~\cite{aminov2021} reportando acurácias na faixa de 80--95\%, em geral com
+arquiteturas mais profundas e pré-treinadas; este trabalho restringe o escopo à
+AlexNet para isolar o efeito da estratégia de treinamento.
+
+\section{Metodologia}
+
+\subsection{Conjunto de dados}
+Foi utilizado o TrashNet~\cite{yang2016trashnet}, composto por cerca de 2.500
+imagens de resíduos em fundo de tabuleiro branco, distribuídas em seis classes:
+\textit{cardboard} (papelão), \textit{glass} (vidro), \textit{metal} (metal),
+\textit{paper} (papel), \textit{plastic} (plástico) e \textit{trash} (resíduo
+geral). As classes são desbalanceadas -- \textit{glass}, \textit{paper} e
+\textit{plastic} concentram a maioria das amostras, enquanto \textit{trash} é
+minoritária -- o que motivou o uso de split estratificado e a adoção do F1-macro
+como métrica primária, além da acurácia.
+
+\subsection{Preparação dos dados}
+As imagens foram redimensionadas para $224 \times 224 \times 3$, entrada natural da
+AlexNet. No treinamento aplicou-se aumento de dados (\textit{random resized crop}
+com escala 0,7--1,0, espelhamento horizontal, rotação de até $15^\circ$ e jitter de
+cor) para mitigar sobreajuste; em validação e teste usou-se \textit{resize} +
+\textit{center crop} determinístico. Os tensores foram normalizados com média e
+desvio-padrão da ImageNet, compatíveis com os pesos pré-treinados. O conjunto foi
+dividido de forma estratificada em 70\% treinamento, 15\% validação e 15\% teste,
+com semente fixa (42) registrada nos artefatos de execução para reprodutibilidade.
+
+\subsection{Arquitetura e variantes}
+A arquitetura base é a AlexNet padrão do \texttt{torchvision}~\cite{paszke2019},
+com a camada de saída adaptada a 6 classes. Foram avaliadas cinco configurações:
+
+\begin{table}[htbp]
+\centering
+\caption{Configurações experimentais.}
+\label{tab:configs}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Tag} & \textbf{Pesos iniciais} & \textbf{Camadas treináveis} \\
+\midrule
+\texttt{frozen}        & ImageNet & apenas classificador (convs congeladas) \\
+\texttt{finetune}      & ImageNet & último bloco conv + classificador \\
+\texttt{scratch}       & aleatório & rede completa \\
+\texttt{scratch\_nodropout} & aleatório & rede completa, \textit{dropout} removido \\
+\texttt{scratch\_batchnorm} & aleatório & rede completa, \textit{batch norm} inserido \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As duas últimas configurações compõem o estudo de ablação: remoção do
+\textit{dropout} das camadas densas e inserção de \textit{batch normalization} após
+cada ReLU das camadas convolucionais, investigando isoladamente o papel de cada
+componente na convergência e na generalização.
+
+\subsection{Protocolo de treinamento}
+O otimizador foi o Adam, com taxa de aprendizado de $10^{-3}$ para o classificador
+e $10^{-4}$ para as camadas convolucionais liberadas no \textit{fine-tuning}
+(decaimento de peso $10^{-4}$). O treinamento usa \textit{mini-batches} de 32
+imagens, com número máximo de épocas de 15 (do zero) e 8--10 (com pesos da
+ImageNet), parada antecipada com paciência de 4 épocas sobre a acurácia de
+validação e preservação do melhor \textit{checkpoint}. Todos os experimentos foram
+executados em CPU, com semente fixa; o tempo total de cada estratégia foi
+registrado para comparar custo computacional. Para o modelo com melhor F1-macro no
+teste, repetiu-se a avaliação de robustez e a interpretação visual.
+
+\subsection{Avaliação}
+Os modelos são avaliados no conjunto de teste por acurácia, F1-macro e matriz de
+confusão normalizada por classe. A robustez é medida aplicando perturbações
+controladas ao conjunto de teste -- ruído gaussiano ($\sigma = 0{,}05$ e $0{,}15$),
+desfoque gaussiano ($r = 1$ e $2$), rotações de $5^\circ$ e $15^\circ$, alteração de
+brilho ($\times 0{,}6$ e $\times 1{,}4$) e oclusão central de 20\% da imagem -- e
+comparando a queda de acurácia frente às imagens originais.
+
+\subsection{Interpretação}
+Quatro ferramentas de interpretação foram aplicadas ao melhor modelo: (i)
+visualização dos filtros da primeira camada convolucional; (ii) mapas de ativação
+das camadas intermediárias por \textit{hooks}; (iii) Grad-CAM~\cite{selvaraju2017}
+sobre a última camada convolucional, destacando as regiões que sustentam cada
+predição; e (iv) t-SNE~\cite{vandermaaten2008} das características da penúltima
+camada (4096 dimensões projetadas em 2D) para inspeciar a separabilidade das
+classes.
+
+\section{Resultados e Discussão}
+% Números preenchidos em numeros.tex / tabelas geradas pelo pipeline
+\subsection{Comparação das estratégias de treinamento}
+A Tabela~\ref{tab:resultados} resume o desempenho no conjunto de teste. Entre as
+estratégias principais, \ResBestTag\ apresentou o melhor F1-macro
+(\ResFrozenFone) com acurácia de \ResFrozenAcc\%, seguida por \texttt{finetune}
+(\ResFinetuneAcc\%) e \texttt{scratch} (\ResScratchAcc\%). O padrão é
+consistente com a literatura de transfer learning: com apenas cerca de 1.700
+imagens de treinamento, a rede inicializada aleatoriamente sobreajusta mais
+rápido e converge para características menos discriminativas, enquanto os pesos
+da ImageNet fornecem filtros genéricos de textura e borda que transferem bem
+para superfícies de materiais.
+
+\begin{table}[htbp]
+\centering
+\caption{Resultados no conjunto de teste (semente 42).}
+\label{tab:resultados}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Configuração} & \textbf{Acurácia (\%)} & \textbf{F1-macro} & \textbf{Parâmetros treinar} & \textbf{Tempo} \\
+\midrule
+\texttt{frozen}   & \ResFrozenAcc   & \ResFrozenFone   & \ResFrozenParams & \ResFrozenTime \\
+\texttt{finetune} & \ResFinetuneAcc & \ResFinetuneFone & -- & \ResFinetuneTime \\
+\texttt{scratch}  & \ResScratchAcc  & \ResScratchFone  & 61 M & \ResScratchTime \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{curves_comparison.png}
+\caption{Curvas de acurácia e perda por época (treino e validação) para as três
+estratégias principais.}
+\label{fig:curvas}
+\end{figure}
+
+\subsection{Ablação}
+A remoção do \textit{dropout} (\texttt{scratch\_nodropout}) resultou em acurácia
+de \ResScratchNoDropAcc\%, enquanto a inserção de \textit{batch normalization}
+(\texttt{scratch\_batchnorm}) atingiu \ResScratchBNAcc\%.
+% TODO: comentário final conforme resultado: BN acelera convergência mas não
+% compensa falta de dados; dropout removal agrava overfitting.
+
+\subsection{Robustez}
+A Tabela~\ref{tab:robustez} mostra o efeito das perturbações no melhor modelo.
+% TODO: comentários após rodar robustness
+\begin{table}[htbp]
+\centering
+\caption{Acurácia do melhor modelo sob perturbações (conjunto de teste).}
+\label{tab:robustez}
+\input{tabelas/robustez}
+\end{table}
+
+\subsection{Interpretação}
+% TODO: comentários com referência às figuras de interp (filtros, ativações, Grad-CAM, t-SNE)
+
+\section{Conclusão}
+% TODO: escrever após resultados
+
+\begin{thebibliography}{10}
+\bibitem{krizhevsky2012} A.~Krizhevsky, I.~Sutskever, and G.~E. Hinton, ``ImageNet
+classification with deep convolutional neural networks,'' in \emph{Advances in
+Neural Information Processing Systems 25 (NIPS)}, 2012.
+\bibitem{simonyan2015} K.~Simonyan and A.~Zisserman, ``Very deep convolutional
+networks for large-scale image recognition,'' in \emph{Proc. ICLR}, 2015.
+\bibitem{he2016} K.~He, X.~Zhang, S.~Ren, and J.~Sun, ``Deep residual learning for
+image recognition,'' in \emph{Proc. IEEE CVPR}, 2016, pp. 770--778.
+\bibitem{yosinski2014} J.~Yosinski, J.~Clune, Y.~Bengio, and H.~Lipson, ``How
+transferable are features in deep neural networks?,'' in \emph{Advances in Neural
+Information Processing Systems 27 (NIPS)}, 2014.
+\bibitem{yang2016trashnet} M.~Yang and G.~Thung, ``Classification of trash for
+recyclability status,'' CS229 Project Report, Stanford University, 2016.
+\bibitem{paszke2019} A.~Paszke et al., ``PyTorch: An imperative style,
+high-performance deep learning library,'' in \emph{Advances in Neural Information
+Processing Systems 32 (NeurIPS)}, 2019.
+\bibitem{selvaraju2017} R.~R. Selvaraju et al., ``Grad-CAM: Visual explanations
+from deep networks via gradient-based localization,'' in \emph{Proc. IEEE ICCV},
+2017, pp. 618--626.
+\bibitem{vandermaaten2008} L.~van der Maaten and G.~Hinton, ``Visualizing data
+using t-SNE,'' \emph{Journal of Machine Learning Research}, vol.~9, pp. 2579--2605,
+2008.
+\bibitem{aminov2021} U.~Aminov et al., ``Deep learning-based waste classification:
+a survey and experimental comparison,'' \emph{Sensors}, 2021.
+\end{thebibliography}
+
+\end{document}
