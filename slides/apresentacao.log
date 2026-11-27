@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Debian) (preloaded format=pdflatex 2026.11.23)  1 DEC 2026 23:16
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Debian) (preloaded format=pdflatex 2026.11.23)  1 DEC 2026 23:19
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -883,25 +883,25 @@ Dictionary: translator-numbers-dictionary, Language: English
 .dict
 Dictionary: translator-theorem-dictionary, Language: English 
 ) (./apresentacao.nav)
-Overfull \hbox (166.40604pt too wide) in paragraph at lines 24--24
+Overfull \hbox (216.86082pt too wide) in paragraph at lines 24--24
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 Package babel Info: Main language set to 'portuguese'.
 
-Overfull \hbox (166.40604pt too wide) in paragraph at lines 28--28
+Overfull \hbox (216.86082pt too wide) in paragraph at lines 28--28
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 
-Overfull \hbox (166.40604pt too wide) has occurred while \output is active
+Overfull \hbox (216.86082pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 [1
 
 {/home/gustavo/.texlive2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
-Overfull \hbox (166.40604pt too wide) in paragraph at lines 42--42
+Overfull \hbox (216.86082pt too wide) in paragraph at lines 42--42
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
@@ -916,26 +916,26 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 42.
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-Overfull \hbox (166.40604pt too wide) has occurred while \output is active
+Overfull \hbox (216.86082pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 [2
 
 ]
-Overfull \hbox (166.40604pt too wide) in paragraph at lines 53--53
+Overfull \hbox (216.86082pt too wide) in paragraph at lines 53--53
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 
-Overfull \hbox (166.40604pt too wide) has occurred while \output is active
+Overfull \hbox (216.86082pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 [3
 
 ]
-Overfull \hbox (166.40604pt too wide) in paragraph at lines 68--68
+Overfull \hbox (216.86082pt too wide) in paragraph at lines 68--68
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
@@ -1000,38 +1000,38 @@ really didn't forget anything, try typing `2' now; then
 my insertion and my current dilemma will both disappear.
 
 
-Overfull \hbox (166.40604pt too wide) has occurred while \output is active
+Overfull \hbox (216.86082pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 [4
 
 ]
-Overfull \hbox (166.40604pt too wide) in paragraph at lines 87--87
+Overfull \hbox (216.86082pt too wide) in paragraph at lines 87--87
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 
-Overfull \hbox (166.40604pt too wide) has occurred while \output is active
+Overfull \hbox (216.86082pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 [5
 
 ]
-Overfull \hbox (166.40604pt too wide) in paragraph at lines 107--107
+Overfull \hbox (216.86082pt too wide) in paragraph at lines 107--107
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 
-Overfull \hbox (166.40604pt too wide) has occurred while \output is active
+Overfull \hbox (216.86082pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 [6
 
 ]
-Overfull \hbox (166.40604pt too wide) in paragraph at lines 126--126
+Overfull \hbox (216.86082pt too wide) in paragraph at lines 126--126
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
@@ -1096,14 +1096,14 @@ really didn't forget anything, try typing `2' now; then
 my insertion and my current dilemma will both disappear.
 
 
-Overfull \hbox (166.40604pt too wide) has occurred while \output is active
+Overfull \hbox (216.86082pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 [7
 
 ]
-Overfull \hbox (166.40604pt too wide) in paragraph at lines 132--132
+Overfull \hbox (216.86082pt too wide) in paragraph at lines 132--132
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
@@ -1168,26 +1168,26 @@ really didn't forget anything, try typing `2' now; then
 my insertion and my current dilemma will both disappear.
 
 
-Overfull \hbox (166.40604pt too wide) has occurred while \output is active
+Overfull \hbox (216.86082pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 [8
 
 ]
-Overfull \hbox (166.40604pt too wide) in paragraph at lines 143--143
+Overfull \hbox (216.86082pt too wide) in paragraph at lines 143--143
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 
-Overfull \hbox (166.40604pt too wide) has occurred while \output is active
+Overfull \hbox (216.86082pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 [9
 
 ]
-Overfull \hbox (166.40604pt too wide) in paragraph at lines 149--149
+Overfull \hbox (216.86082pt too wide) in paragraph at lines 149--149
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
@@ -1252,14 +1252,14 @@ really didn't forget anything, try typing `2' now; then
 my insertion and my current dilemma will both disappear.
 
 
-Overfull \hbox (166.40604pt too wide) has occurred while \output is active
+Overfull \hbox (216.86082pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 [10
 
 ]
-Overfull \hbox (166.40604pt too wide) in paragraph at lines 159--159
+Overfull \hbox (216.86082pt too wide) in paragraph at lines 159--159
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
@@ -1324,31 +1324,31 @@ really didn't forget anything, try typing `2' now; then
 my insertion and my current dilemma will both disappear.
 
 
-Overfull \hbox (166.40604pt too wide) has occurred while \output is active
+Overfull \hbox (216.86082pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 [11
 
 ]
-Overfull \hbox (166.40604pt too wide) in paragraph at lines 173--173
+Overfull \hbox (216.86082pt too wide) in paragraph at lines 173--173
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 
-Overfull \hbox (166.40604pt too wide) has occurred while \output is active
+Overfull \hbox (216.86082pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 [12
 
 ]
-Overfull \hbox (166.40604pt too wide) in paragraph at lines 185--185
+Overfull \hbox (216.86082pt too wide) in paragraph at lines 185--185
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 
-Overfull \hbox (166.40604pt too wide) has occurred while \output is active
+Overfull \hbox (216.86082pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
@@ -1375,7 +1375,7 @@ Package rerunfilecheck Info: File `apresentacao.out' has not changed.
 Here is how much of TeX's memory you used:
  23273 strings out of 468958
  450108 string characters out of 5454596
- 842180 words of memory out of 5000000
+ 842333 words of memory out of 5000000
  52001 multiletter control sequences out of 15000+600000
  640344 words of font info for 84 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
@@ -1390,7 +1390,7 @@ f-dist/fonts/type1/public/amsfonts/cm/cmssi10.pfb></usr/share/texlive/texmf-dis
 t/fonts/type1/public/amsfonts/cm/cmssi8.pfb></usr/share/texlive/texmf-dist/font
 s/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type
 1/public/amsfonts/cm/cmtt10.pfb>
-Output written on apresentacao.pdf (13 pages, 127106 bytes).
+Output written on apresentacao.pdf (13 pages, 127474 bytes).
 PDF statistics:
  197 PDF objects out of 1000 (max. 8388607)
  127 compressed objects within 2 object streams
