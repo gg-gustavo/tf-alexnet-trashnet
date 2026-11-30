@@ -19,6 +19,8 @@ results/              # métricas, figuras e checkpoints gerados pelos experimen
 
 ## Como reproduzir
 
+> **Cronograma**: trabalho iniciado em **24 de novembro de 2026**.
+
 ```bash
 ./scripts/setup.sh          # instala PyTorch CPU + dependências
 python -m src.pipeline      # roda todos os experimentos (CPU; horas)
