@@ -3,38 +3,98 @@
 \usepackage[utf8]{inputenc}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usetheme{Madrid}
-\usecolortheme{seahorse}
+\usepackage{tikz}
+\usepackage[table]{xcolor}
+
+% Identidade visual: reciclagem, materiais e laboratório.
+\definecolor{forest}{HTML}{1B5E20}
+\definecolor{slate}{HTML}{37474F}
+\definecolor{paper}{HTML}{FAFAF7}
+\definecolor{mist}{HTML}{EEF1EC}
+\definecolor{amber}{HTML}{F9A825}
+\definecolor{muted}{HTML}{68756D}
+\setbeamercolor{normal text}{fg=slate,bg=paper}
+\setbeamercolor{structure}{fg=forest}
+\setbeamercolor{frametitle}{fg=forest,bg=paper}
+\setbeamercolor{title}{fg=forest}
+\setbeamercolor{subtitle}{fg=slate}
+\setbeamercolor{block title}{fg=white,bg=forest}
+\setbeamercolor{block body}{fg=slate,bg=mist}
+\setbeamercolor{author in head/foot}{fg=slate,bg=paper}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{caption}[numbered]
-
+\setbeamersize{text margin left=0.72cm,text margin right=0.72cm}
+\setbeamertemplate{itemize item}{\raisebox{0.15ex}{\tikz\fill[forest] (0,0) circle (1.25pt);}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.15ex}{\tikz\fill[amber] (0,0) circle (1pt);}}
+\setlength{\parskip}{3pt}
 \graphicspath{{../results/figures/}}
 
-% Figura com fallback enquanto os resultados não existem
+% Fallbacks calmos: assets podem ser adicionados sem alterar o deck.
+\newcommand{\RecycleMark}[1]{%
+  \IfFileExists{assets/recycle_icon.png}{\includegraphics[width=#1]{assets/recycle_icon.png}}{%
+    \tikz[baseline=-0.6ex,scale=#1/1cm]{\draw[forest,line width=1.5pt,->] (0,0.12) arc (150:30:0.28);\draw[forest,line width=1.5pt,->] (0.23,-0.16) arc (-90:-210:0.28);\draw[forest,line width=1.5pt,->] (-0.23,-0.16) arc (30:150:0.28);}}}
 \newcommand{\FigIf}[2][width=0.85\textwidth,height=0.62\textheight,keepaspectratio]{%
   \IfFileExists{#2}{\includegraphics[#1]{#2}}{%
-    \fbox{\parbox[c][5.2cm][c]{0.8\textwidth}{\centering\small\textcolor{red}{[Figura pendente: \texttt{#2}]}}}}}
+    \begingroup\setlength{\fboxsep}{0pt}\color{muted}%
+    \fbox{\colorbox{mist}{\parbox[c][4.25cm][c]{0.78\textwidth}{\centering\small
+      \RecycleMark{0.42cm}\par\vspace{0.18cm}\textbf{Figura em preparação}\par
+      \vspace{0.08cm}{\scriptsize\texttt{\detokenize{#2}}}}}}\endgroup}}
+
+% Rodapé próprio com marca e progresso fino; sem o visual azul padrão do Beamer.
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{\begin{beamercolorbox}[wd=\paperwidth,ht=3.2ex,dp=1.15ex,leftskip=0.72cm,rightskip=0.72cm]{author in head/foot}%
+    \RecycleMark{0.25cm}\hfill\scriptsize Trabalho Final · Visão Computacional\hfill
+    \scriptsize\insertframenumber\,/\,\inserttotalframenumber
+  \end{beamercolorbox}}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[mist] (current page.south west) rectangle ([yshift=1.25pt]current page.south east);
+    \pgfmathsetmacro{\progress}{\insertframenumber/max(1,\inserttotalframenumber)}
+    \fill[forest] (current page.south west) rectangle ([xshift=\progress\paperwidth,yshift=1.25pt]current page.south west);
+    \fill[amber] ([xshift=\progress\paperwidth-1pt]current page.south west) rectangle ([xshift=\progress\paperwidth+1pt,yshift=1.25pt]current page.south west);
+  \end{tikzpicture}%
+}
+\setbeamertemplate{frametitle}{\vspace{0.18cm}\insertframetitle\par\vspace{-0.08cm}\color{amber}\rule{0.52cm}{1.4pt}\color{mist}\rule{\dimexpr\textwidth-0.52cm\relax}{0.5pt}\vspace{0.14cm}}
 
 \title[AlexNet -- TrashNet]{Estudo Experimental da AlexNet na Classificação de Lixo Reciclável}
 \subtitle{Trabalho Final -- Visão Computacional}
 \author{Gustavo Gabriel Ripka \and Arthur Barreto Godoi \and Bruno Vila Lobos}
 \institute{Departamento de Informática \\ Universidade Federal do Paraná -- UFPR}
-\date{Início em 24 de novembro de 2026 \\ Dezembro de 2026}
+\date{Dezembro de 2026}
 
 \begin{document}
 
-\begin{frame}
-  \titlepage
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[forest] (current page.north west) rectangle ([xshift=0.22\paperwidth]current page.south west);
+    \fill[amber] ([xshift=0.22\paperwidth]current page.north west) rectangle ([xshift=0.235\paperwidth]current page.south west);
+    \fill[mist] ([xshift=0.235\paperwidth]current page.north west) rectangle (current page.south east);
+  \end{tikzpicture}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.17\textwidth}\centering\vspace{1.6cm}\RecycleMark{1.25cm}
+    \column{0.78\textwidth}\vspace{0.75cm}
+    {\color{amber}\small TRABALHO FINAL · VISÃO COMPUTACIONAL\par}
+    \vspace{0.32cm}{\usebeamerfont{title}\LARGE\bfseries\color{forest}\inserttitle\par}
+    \vspace{0.22cm}{\large\color{slate}\insertsubtitle\par}
+    \vspace{0.65cm}{\small\insertauthor\par}
+    \vspace{0.18cm}{\footnotesize\insertinstitute\par}
+    \vspace{0.28cm}{\footnotesize\color{muted}\insertdate\par}
+  \end{columns}
 \end{frame}
 
 \begin{frame}{Motivação}
-  \begin{itemize}
-    \item Triagem manual de recicláveis: lenta, cara e sujeita a erro
-    \item Classificação automática de material em esteiras de triagem $\Rightarrow$
-          mais recuperação de recicláveis, menos contaminação
-    \item 2012: AlexNet vence a ImageNet e inaugura a era das CNNs profundas
-  \end{itemize}
-  \vspace{0.4cm}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.56\textwidth}
+    \begin{itemize}
+      \item Triagem manual de recicláveis: lenta, cara e sujeita a erro
+      \item Classificação automática de material em esteiras de triagem $\Rightarrow$
+            mais recuperação de recicláveis, menos contaminação
+      \item 2012: AlexNet vence a ImageNet e inaugura a era das CNNs profundas
+    \end{itemize}
+    \column{0.40\textwidth}\centering
+    \IfFileExists{assets/recycle_illustration.png}{\includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{assets/recycle_illustration.png}}{%
+      \colorbox{mist}{\parbox[c][4.1cm][c]{0.94\linewidth}{\centering\RecycleMark{1cm}\par\vspace{0.18cm}\small\color{muted}Ilustração de reciclagem\par\scriptsize\color{muted}asset em preparação}}}
+  \end{columns}
+  \vspace{0.12cm}
   \begin{block}{Pergunta central}
     Em uma base pequena (TrashNet), treinar a AlexNet do zero vale a pena
     comparado a reaproveitar pesos da ImageNet?
@@ -53,8 +113,8 @@
 \end{frame}
 
 \begin{frame}{Dataset: TrashNet}
-  \begin{columns}
-    \column{0.55\textwidth}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
     \begin{itemize}
       \item $\approx$ 2.500 imagens, fundo de tabuleiro branco
       \item 6 classes: \textit{cardboard}, \textit{glass}, \textit{metal},
@@ -62,24 +122,42 @@
       \item Desbalanceado $\Rightarrow$ F1-macro como métrica primária
       \item Split estratificado 70/15/15 (semente fixa)
     \end{itemize}
-    \column{0.4\textwidth}
-    \FigIf[width=\textwidth,height=0.62\textheight,keepaspectratio]{dataset_examples.png}
+    \column{0.48\textwidth}\centering
+    \IfFileExists{dataset_examples.png}{\includegraphics[width=\textwidth,height=0.60\textheight,keepaspectratio]{dataset_examples.png}}{%
+      \colorbox{mist}{\parbox[c][4.55cm][c]{0.97\linewidth}{\centering\RecycleMark{0.75cm}\par\vspace{0.22cm}\small\textbf{dataset\_examples.png}\par\vspace{0.1cm}\footnotesize\color{muted}figuras geradas pelos experimentos}}}
   \end{columns}
 \end{frame}
 
 \begin{frame}{Arquitetura: AlexNet}
-  \begin{center}
-  \begin{tabular}{@{}lll@{}}
-    \toprule
-    \textbf{Bloco} & \textbf{Camadas} & \textbf{Função} \\
-    \midrule
-    Features & 5 conv + ReLU + max-pool & extrai texturas/formas \\
-    Classifier & 3 densas (4096--4096--6) & decide a classe \\
-    Regularização & dropout (0,5) + augmentation & combate overfitting \\
-    \bottomrule
-  \end{tabular}
-  \end{center}
-  \vspace{0.3cm}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,scale=0.88,transform shape, every node/.style={font=\scriptsize,align=center},
+    feature/.style={draw=forest,fill=mist,rounded corners=2pt,minimum height=1.0cm, text width=1.15cm,line width=0.8pt},
+    classifier/.style={draw=slate,fill=white,rounded corners=2pt,minimum height=0.75cm,text width=0.94cm,line width=0.8pt},
+    flow/.style={->,>=stealth,draw=muted,line width=0.8pt}]
+    \node[feature] (input) at (0,0) {Entrada\\224$\times$224$\times$3};
+    \node[feature] (c1) at (1.75,0) {Conv 1\\ReLU + pool};
+    \node[feature] (c2) at (3.25,0) {Conv 2\\ReLU + pool};
+    \node[feature] (c3) at (4.75,0) {Conv 3\\ReLU};
+    \node[feature] (c4) at (6.25,0) {Conv 4\\ReLU};
+    \node[feature] (c5) at (7.75,0) {Conv 5\\ReLU + pool};
+    \node[classifier] (f1) at (9.3,0) {FC 4096};
+    \node[classifier] (f2) at (10.55,0) {FC 4096};
+    \node[classifier] (f3) at (11.8,0) {FC 6};
+    \node[feature,minimum height=0.68cm,text width=0.88cm] (out) at (13.05,0) {6 classes};
+    \draw[flow] (input)--(c1); \draw[flow] (c1)--(c2); \draw[flow] (c2)--(c3);
+    \draw[flow] (c3)--(c4); \draw[flow] (c4)--(c5); \draw[flow] (c5)--(f1);
+    \draw[flow] (f1)--(f2); \draw[flow] (f2)--(f3); \draw[flow] (f3)--(out);
+    \draw[forest,line width=1pt] (1.0,-0.85)--(8.38,-0.85);
+    \draw[slate,line width=1pt] (8.72,-0.85)--(12.28,-0.85);
+    \node[font=\scriptsize\color{forest}] at (4.7,-1.13) {features · 5 blocos convolucionais};
+    \node[font=\scriptsize\color{slate}] at (10.5,-1.13) {classifier · 3 camadas densas};
+    \node[draw=forest,fill=mist,rounded corners=2pt,minimum width=0.28cm,minimum height=0.22cm] at (4.0,0.95) {};
+    \node[anchor=west,font=\scriptsize] at (4.22,0.95) {features};
+    \node[draw=slate,fill=white,rounded corners=2pt,minimum width=0.28cm,minimum height=0.22cm] at (5.65,0.95) {};
+    \node[anchor=west,font=\scriptsize] at (5.87,0.95) {classifier};
+  \end{tikzpicture}
+  \vspace{0.32cm}
+  \small
   \begin{itemize}
     \item Aprox. 61 M de parâmetros, entrada $224 \times 224 \times 3$
     \item Saída adaptada: última densa com 6 classes
@@ -87,18 +165,18 @@
 \end{frame}
 
 \begin{frame}{Estratégias de treinamento}
-  \begin{center}
+  \centering\small
+  \rowcolors{2}{mist}{paper}
   \begin{tabular}{@{}lll@{}}
     \toprule
-    \textbf{Tag} & \textbf{Pesos iniciais} & \textbf{Treinável} \\
+    \rowcolor{forest}\textcolor{white}{\textbf{Tag}} & \textcolor{white}{\textbf{Pesos iniciais}} & \textcolor{white}{\textbf{Treinável}} \\
     \midrule
     \texttt{frozen}   & ImageNet   & só o classificador \\
     \texttt{finetune} & ImageNet   & último bloco conv + classificador (lr $10\times$ menor) \\
     \texttt{scratch}  & aleatório  & rede inteira \\
     \bottomrule
   \end{tabular}
-  \end{center}
-  \vspace{0.3cm}
+  \vspace{0.42cm}
   \begin{itemize}
     \item Hipótese (Yosinski et al., 2014): primeiras camadas são genéricas e
           transferem entre tarefas
@@ -107,26 +185,25 @@
 \end{frame}
 
 \begin{frame}{Resultados: comparação das estratégias}
-  \begin{columns}
-    \column{0.5\textwidth}
-    \begin{center}\small
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}\centering\small
+    \rowcolors{2}{mist}{paper}
     \begin{tabular}{@{}lcc@{}}
       \toprule
-      \textbf{Tag} & \textbf{Acc (\%)} & \textbf{F1-macro} \\
+      \rowcolor{forest}\textcolor{white}{\textbf{Tag}} & \textcolor{white}{\textbf{Acc (\%)}} & \textcolor{white}{\textbf{F1-macro}} \\
       \midrule
       \texttt{frozen}   & XX,X & X,XXX \\
       \texttt{finetune} & XX,X & X,XXX \\
       \texttt{scratch}  & XX,X & X,XXX \\
       \bottomrule
     \end{tabular}
-    \end{center}
-    \column{0.45\textwidth}
+    \column{0.48\textwidth}\centering
     \FigIf[width=\textwidth,height=0.55\textheight,keepaspectratio]{curves_comparison.png}
   \end{columns}
 \end{frame}
 
 \begin{frame}{Resultados: erro por classe}
-  \FigIf[width=0.8\textwidth]{confusion_best.png}
+  \centering\FigIf[width=0.8\textwidth]{confusion_best.png}
   \vspace{0.2cm}
   % TODO: comentário principal (classes confundidas, ex. paper x cardboard)
 \end{frame}
@@ -143,16 +220,16 @@
 \end{frame}
 
 \begin{frame}{Robustez}
-  \FigIf[width=0.78\textwidth]{robustness_table.png}
+  \centering\FigIf[width=0.78\textwidth]{robustness_table.png}
   \vspace{0.2cm}
   % TODO: perturbação mais crítica; oclusão x iluminação
 \end{frame}
 
 \begin{frame}{Interpretação: o que a rede olha?}
-  \begin{columns}
-    \column{0.32\textwidth}\centering\FigIf[width=\textwidth]{interp/filters.png}\\[2pt]\tiny Filtros 1ª conv
-    \column{0.32\textwidth}\centering\FigIf[width=\textwidth]{interp/grad_cam_1.png}\\[2pt]\tiny Grad-CAM
-    \column{0.32\textwidth}\centering\FigIf[width=\textwidth]{interp/tsne.png}\\[2pt]\tiny t-SNE
+  \begin{columns}[T,onlytextwidth]
+    \column{0.32\textwidth}\centering\FigIf[width=\textwidth]{interp/filters.png}\\[2pt]{\tiny Filtros 1ª conv}
+    \column{0.32\textwidth}\centering\FigIf[width=\textwidth]{interp/grad_cam_1.png}\\[2pt]{\tiny Grad-CAM}
+    \column{0.32\textwidth}\centering\FigIf[width=\textwidth]{interp/tsne.png}\\[2pt]{\tiny t-SNE}
   \end{columns}
   \vspace{0.2cm}
   % TODO: comentário ligando ativações às confusões
@@ -173,7 +250,7 @@
 \end{frame}
 
 \begin{frame}{Referências}
-  \tiny
+  \small
   \begin{itemize}
     \item Krizhevsky, Sutskever, Hinton. ImageNet Classification with Deep CNNs. NIPS 2012.
     \item Simonyan, Zisserman. Very Deep Convolutional Networks (VGG). ICLR 2015.

@@ -15,7 +15,7 @@ https://docs.google.com/presentation/d/1EVsp1xw9HODtIvE6vZXoppaJWiwjffSu5-4Dv1-C
 Estudo Experimental da AlexNet na Classificação de Lixo Reciclável
 Trabalho Final — Visão Computacional
 Gustavo Gabriel Ripka · Arthur Barreto Godoi · Bruno Vila Lobos
-Departamento de Informática, UFPR — início em 24 de novembro de 2026
+Departamento de Informática, UFPR — Dezembro 2026
 
 **S2 — Motivação**
 - Triagem manual de recicláveis: lenta, cara, sujeita a erro

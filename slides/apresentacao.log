@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Debian) (preloaded format=pdflatex 2026.11.23)  1 DEC 2026 23:25
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Debian) (preloaded format=pdflatex 2026.11.23)  1 DEC 2026 23:53
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -719,15 +719,88 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \@lastruleclass=\count364
 \@thisrulewidth=\dimen317
 )
-(/home/gustavo/texmf/tex/latex/beamer/beamerthemeMadrid.sty
-(/home/gustavo/texmf/tex/latex/beamer/beamercolorthemewhale.sty)
-(/home/gustavo/texmf/tex/latex/beamer/beamercolorthemeorchid.sty)
-(/home/gustavo/texmf/tex/latex/beamer/beamerinnerthemerounded.sty)
-(/home/gustavo/texmf/tex/latex/beamer/beamerouterthemeinfolines.sty))
-(/home/gustavo/texmf/tex/latex/beamer/beamercolorthemeseahorse.sty)
-(/usr/share/texlive/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def
+(/home/gustavo/texmf/tex/latex/pgf/frontendlayer/tikz.sty
+(/home/gustavo/texmf/tex/latex/pgf/basiclayer/pgf.sty
+Package: pgf 2026-08-01 v3.1.12 (3.1.12)
+
+(/home/gustavo/texmf/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+File: pgfmoduleshapes.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfnodeparttextbox=\box78
+)
+(/home/gustavo/texmf/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)
+(/home/gustavo/texmf/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty
+Package: pgfcomp-version-0-65 2026-08-01 v3.1.12 (3.1.12)
+\pgf@nodesepstart=\dimen318
+\pgf@nodesepend=\dimen319
+)
+(/home/gustavo/texmf/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty
+Package: pgfcomp-version-1-18 2026-08-01 v3.1.12 (3.1.12)
+))
+(/home/gustavo/texmf/tex/latex/pgf/utilities/pgffor.sty
+(/home/gustavo/texmf/tex/generic/pgf/utilities/pgffor.code.tex
+Package: pgffor 2026-08-01 v3.1.12 (3.1.12)
+\pgffor@iter=\dimen320
+\pgffor@skip=\dimen321
+\pgffor@stack=\toks48
+\pgffor@toks=\toks49
+))
+(/home/gustavo/texmf/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+Package: tikz 2026-08-01 v3.1.12 (3.1.12)
+
+(/home/gustavo/texmf/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@plot@mark@count=\count365
+\pgfplotmarksize=\dimen322
+)
+\tikz@lastx=\dimen323
+\tikz@lasty=\dimen324
+\tikz@lastxsaved=\dimen325
+\tikz@lastysaved=\dimen326
+\tikz@lastmovetox=\dimen327
+\tikz@lastmovetoy=\dimen328
+\tikzleveldistance=\dimen329
+\tikzsiblingdistance=\dimen330
+\tikz@figbox=\box79
+\tikz@figbox@bg=\box80
+\tikz@tempbox=\box81
+\tikz@tempbox@bg=\box82
+\tikztreelevel=\count366
+\tikznumberofchildren=\count367
+\tikznumberofcurrentchild=\count368
+\tikz@fig@count=\count369
+(/home/gustavo/texmf/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+File: pgfmodulematrix.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfmatrixcurrentrow=\count370
+\pgfmatrixcurrentcolumn=\count371
+\pgf@matrix@numberofcolumns=\count372
+)
+\tikz@expandcount=\count373
+
+(/home/gustavo/texmf/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryto
+paths.code.tex
+File: tikzlibrarytopaths.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)))
+(/usr/share/texlive/texmf-dist/tex/latex/colortbl/colortbl.sty
+Package: colortbl 2026/05/01 v1.0l Color table columns (DPC)
+
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty
+Package: array 2026/06/26 v2.7b Tabular extension package (FMi)
+\col@sep=\dimen331
+\ar@mcellbox=\box83
+\extrarowheight=\dimen332
+\NC@list=\toks50
+\extratabsurround=\skip67
+\backup@length=\skip68
+\ar@cellbox=\box84
+)
+new hooks used!!
+\minrowclearance=\skip69
+\rownum=\count374
+) (/usr/share/texlive/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def
 File: l3backend-pdftex.def 2026-09-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count365
+\l__color_backend_stack_int=\count375
 )
 (./apresentacao.aux
 Package babel Info: 'portuguese' activates 'portuges' shorthands.
@@ -735,24 +808,24 @@ Package babel Info: 'portuguese' activates 'portuges' shorthands.
 )
 \openout1 = `apresentacao.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 64.
+LaTeX Font Info:    ... okay on input line 64.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 64.
+LaTeX Font Info:    ... okay on input line 64.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 64.
+LaTeX Font Info:    ... okay on input line 64.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 64.
+LaTeX Font Info:    ... okay on input line 64.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 64.
+LaTeX Font Info:    ... okay on input line 64.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 64.
+LaTeX Font Info:    ... okay on input line 64.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 64.
+LaTeX Font Info:    ... okay on input line 64.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 64.
+LaTeX Font Info:    ... okay on input line 64.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 64.
+LaTeX Font Info:    ... okay on input line 64.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -762,14 +835,14 @@ LaTeX Font Info:    ... okay on input line 24.
 * layout: <same size as paper>
 * layoutoffset:(h,v)=(0.0pt,0.0pt)
 * modes: includehead includefoot 
-* h-part:(L,W,R)=(10.95003pt, 433.34402pt, 10.95003pt)
+* h-part:(L,W,R)=(20.48601pt, 414.27206pt, 20.48601pt)
 * v-part:(T,H,B)=(0.0pt, 256.0748pt, 0.0pt)
 * \paperwidth=455.24408pt
 * \paperheight=256.0748pt
-* \textwidth=433.34402pt
+* \textwidth=414.27206pt
 * \textheight=227.62207pt
-* \oddsidemargin=-61.31996pt
-* \evensidemargin=-61.31996pt
+* \oddsidemargin=-51.78398pt
+* \evensidemargin=-51.78398pt
 * \topmargin=-72.26999pt
 * \headheight=14.22636pt
 * \headsep=0.0pt
@@ -790,17 +863,17 @@ LaTeX Font Info:    ... okay on input line 24.
 
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count366
-\scratchdimen=\dimen318
-\scratchbox=\box78
-\nofMPsegments=\count367
-\nofMParguments=\count368
-\everyMPshowfont=\toks48
-\MPscratchCnt=\count369
-\MPscratchDim=\dimen319
-\MPnumerator=\count370
-\makeMPintoPDFobject=\count371
-\everyMPtoPDFconversion=\toks49
+\scratchcounter=\count376
+\scratchdimen=\dimen333
+\scratchbox=\box85
+\nofMPsegments=\count377
+\nofMParguments=\count378
+\everyMPshowfont=\toks51
+\MPscratchCnt=\count379
+\MPscratchDim=\dimen334
+\MPnumerator=\count380
+\makeMPintoPDFobject=\count381
+\everyMPtoPDFconversion=\toks52
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
@@ -810,54 +883,54 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-Package hyperref Info: Link coloring OFF on input line 24.
+Package hyperref Info: Link coloring OFF on input line 64.
 
 (./apresentacao.out) (./apresentacao.out)
 \@outlinefile=\write5
 \openout5 = `apresentacao.out'.
 
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmr/m/n --> OT1/cmss/m/n on input line 24.
+(Font)                  OT1/cmr/m/n --> OT1/cmss/m/n on input line 64.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 24.
+(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 64.
 \symnumbers=\mathgroup6
 \sympureletters=\mathgroup7
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
-(Font)                  OT1/cmss/m/n --> OT1/cmr/m/n on input line 24.
-LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 24.
+(Font)                  OT1/cmss/m/n --> OT1/cmr/m/n on input line 64.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 64.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 24.
+(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 64.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 24.
-LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 24.
+(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 64.
+LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 64.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> OT1/cmss/m/n on input line 24.
+(Font)                  OT1/cmss/m/n --> OT1/cmss/m/n on input line 64.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> OT1/cmss/m/n on input line 24.
-LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 24.
+(Font)                  OT1/cmss/bx/n --> OT1/cmss/m/n on input line 64.
+LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 64.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/cmr/m/it --> OT1/cmss/m/it on input line 24.
+(Font)                  OT1/cmr/m/it --> OT1/cmss/m/it on input line 64.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/cmr/bx/it --> OT1/cmss/m/it on input line 24.
-LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 24.
+(Font)                  OT1/cmr/bx/it --> OT1/cmss/m/it on input line 64.
+LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 64.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> OT1/cmtt/m/n on input line 24.
+(Font)                  OT1/cmtt/m/n --> OT1/cmtt/m/n on input line 64.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> OT1/cmtt/m/n on input line 24.
+(Font)                  OT1/cmtt/m/n --> OT1/cmtt/m/n on input line 64.
 LaTeX Font Info:    Overwriting symbol font `numbers' in version `bold'
-(Font)                  OT1/cmss/m/n --> OT1/cmss/b/n on input line 24.
+(Font)                  OT1/cmss/m/n --> OT1/cmss/b/n on input line 64.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  OT1/cmss/m/it --> OT1/cmss/b/it on input line 24.
+(Font)                  OT1/cmss/m/it --> OT1/cmss/b/it on input line 64.
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `bold'
-(Font)                  OT1/cmss/b/n --> OT1/cmr/b/n on input line 24.
+(Font)                  OT1/cmss/b/n --> OT1/cmr/b/n on input line 64.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  OT1/cmss/b/n --> OT1/cmss/b/n on input line 24.
+(Font)                  OT1/cmss/b/n --> OT1/cmss/b/n on input line 64.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/m/n --> OT1/cmss/b/n on input line 24.
+(Font)                  OT1/cmss/m/n --> OT1/cmss/b/n on input line 64.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/cmss/m/it --> OT1/cmss/b/it on input line 24.
+(Font)                  OT1/cmss/m/it --> OT1/cmss/b/it on input line 64.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> OT1/cmtt/b/n on input line 24.
+(Font)                  OT1/cmtt/m/n --> OT1/cmtt/b/n on input line 64.
 
 (/home/gustavo/texmf/tex/latex/translator/translator-basic-dictionary-English.d
 ict
@@ -883,611 +956,206 @@ Dictionary: translator-numbers-dictionary, Language: English
 .dict
 Dictionary: translator-theorem-dictionary, Language: English 
 ) (./apresentacao.nav)
-Overfull \hbox (216.86082pt too wide) in paragraph at lines 24--24
- [][]  \OT1/cmss/m/n/6 ([])  
- []
-
-
-Overfull \hbox (4.81866pt too wide) in paragraph at lines 24--24
- [] [] 
- []
-
+<assets/recycle_icon.png, id=13, 963.6pt x 934.49126pt>
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 64.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
 Package babel Info: Main language set to 'portuguese'.
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 82.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 82.
+(pdftex.def)             Requested size: 35.56593pt x 34.47867pt.
+ [1
 
-Overfull \hbox (216.86082pt too wide) in paragraph at lines 28--28
- [][]  \OT1/cmss/m/n/6 ([])  
- []
-
-
-Overfull \hbox (4.81866pt too wide) in paragraph at lines 28--28
- [] [] 
- []
-
-
-Overfull \hbox (216.86082pt too wide) has occurred while \output is active
- [][]  \OT1/cmss/m/n/6 ([])  
- []
-
-
-Overfull \hbox (4.81866pt too wide) has occurred while \output is active
- [] [] 
- []
-
-[1
-
-{/home/gustavo/.texlive2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
-Overfull \hbox (216.86082pt too wide) in paragraph at lines 42--42
- [][]  \OT1/cmss/m/n/6 ([])  
- []
-
-
-Overfull \hbox (4.81866pt too wide) in paragraph at lines 42--42
- [] [] 
- []
-
-LaTeX Font Info:    Trying to load font information for U+msa on input line 42.
+{/home/gustavo/.texlive2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map} <./as
+sets/recycle_icon.png>]
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 102.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 102
+.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 42.
-
+LaTeX Font Info:    Trying to load font information for U+msb on input line 102
+.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-Overfull \hbox (216.86082pt too wide) has occurred while \output is active
- [][]  \OT1/cmss/m/n/6 ([])  
- []
+<assets/recycle_illustration.png, id=27, 1505.625pt x 742.775pt>
+File: assets/recycle_illustration.png Graphic file (type png)
+<use assets/recycle_illustration.png>
+Package pdftex.def Info: assets/recycle_illustration.png  used on input line 10
+2.
+(pdftex.def)             Requested size: 165.68819pt x 81.7395pt.
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 102.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
+ [2
 
-
-Overfull \hbox (4.81866pt too wide) has occurred while \output is active
- [] [] 
- []
-
-[2
-
-]
-Overfull \hbox (216.86082pt too wide) in paragraph at lines 53--53
- [][]  \OT1/cmss/m/n/6 ([])  
- []
-
-
-Overfull \hbox (4.81866pt too wide) in paragraph at lines 53--53
- [] [] 
- []
-
-
-Overfull \hbox (216.86082pt too wide) has occurred while \output is active
- [][]  \OT1/cmss/m/n/6 ([])  
- []
-
-
-Overfull \hbox (4.81866pt too wide) has occurred while \output is active
- [] [] 
- []
-
-[3
+ <./assets/recycle_illustration.png (PNG copy)>]
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 113.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 113.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
+ [3
 
 ]
-Overfull \hbox (216.86082pt too wide) in paragraph at lines 68--68
- [][]  \OT1/cmss/m/n/6 ([])  
- []
-
-
-Overfull \hbox (4.81866pt too wide) in paragraph at lines 68--68
- [] [] 
- []
-
-! Missing $ inserted.
-<inserted text> 
-                $
-l.68 \end{frame}
-                
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Extra }, or forgotten $.
-<recently read> \egroup 
-                        
-l.68 \end{frame}
-                
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Extra }, or forgotten $.
-\@textcolor ...otect \leavevmode {\color #1{#2}#3}
-                                                  
-l.68 \end{frame}
-                
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Missing $ inserted.
-<inserted text> 
-                $
-l.68 \end{frame}
-                
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.68 \end{frame}
-                
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.68 \end{frame}
-                
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-
-Overfull \hbox (216.86082pt too wide) has occurred while \output is active
- [][]  \OT1/cmss/m/n/6 ([])  
- []
-
-
-Overfull \hbox (4.81866pt too wide) has occurred while \output is active
- [] [] 
- []
-
-[4
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 129.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 129.
+(pdftex.def)             Requested size: 21.33955pt x 20.69005pt.
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 129.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
+ [4
 
 ]
-Overfull \hbox (216.86082pt too wide) in paragraph at lines 87--87
- [][]  \OT1/cmss/m/n/6 ([])  
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 165.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
+
+Overfull \hbox (10.25235pt too wide) in paragraph at lines 165--165
+ []\OT1/cmss/m/n/8 224$\OMS/cmsy/m/n/8 ^^B$\OT1/cmss/m/n/8 224$\OMS/cmsy/m/n/8 
+^^B$\OT1/cmss/m/n/8 3 
  []
 
-
-Overfull \hbox (4.81866pt too wide) in paragraph at lines 87--87
- [] [] 
- []
-
-
-Overfull \hbox (216.86082pt too wide) has occurred while \output is active
- [][]  \OT1/cmss/m/n/6 ([])  
- []
-
-
-Overfull \hbox (4.81866pt too wide) has occurred while \output is active
- [] [] 
- []
-
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 165.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
 [5
 
 ]
-Overfull \hbox (216.86082pt too wide) in paragraph at lines 107--107
- [][]  \OT1/cmss/m/n/6 ([])  
- []
-
-
-Overfull \hbox (4.81866pt too wide) in paragraph at lines 107--107
- [] [] 
- []
-
-
-Overfull \hbox (216.86082pt too wide) has occurred while \output is active
- [][]  \OT1/cmss/m/n/6 ([])  
- []
-
-
-Overfull \hbox (4.81866pt too wide) has occurred while \output is active
- [] [] 
- []
-
-[6
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 185.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 185.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
+ [6
 
 ]
-Overfull \hbox (216.86082pt too wide) in paragraph at lines 126--126
- [][]  \OT1/cmss/m/n/6 ([])  
- []
-
-
-Overfull \hbox (4.81866pt too wide) in paragraph at lines 126--126
- [] [] 
- []
-
-! Missing $ inserted.
-<inserted text> 
-                $
-l.126 \end{frame}
-                 
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Extra }, or forgotten $.
-<recently read> \egroup 
-                        
-l.126 \end{frame}
-                 
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Extra }, or forgotten $.
-\@textcolor ...otect \leavevmode {\color #1{#2}#3}
-                                                  
-l.126 \end{frame}
-                 
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Missing $ inserted.
-<inserted text> 
-                $
-l.126 \end{frame}
-                 
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.126 \end{frame}
-                 
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.126 \end{frame}
-                 
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-
-Overfull \hbox (216.86082pt too wide) has occurred while \output is active
- [][]  \OT1/cmss/m/n/6 ([])  
- []
-
-
-Overfull \hbox (4.81866pt too wide) has occurred while \output is active
- [] [] 
- []
-
-[7
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 203.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 203.
+(pdftex.def)             Requested size: 11.9501pt x 11.57845pt.
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 203.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
+ [7
 
 ]
-Overfull \hbox (216.86082pt too wide) in paragraph at lines 132--132
- [][]  \OT1/cmss/m/n/6 ([])  
- []
-
-
-Overfull \hbox (4.81866pt too wide) in paragraph at lines 132--132
- [] [] 
- []
-
-! Missing $ inserted.
-<inserted text> 
-                $
-l.132 \end{frame}
-                 
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Extra }, or forgotten $.
-<recently read> \egroup 
-                        
-l.132 \end{frame}
-                 
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Extra }, or forgotten $.
-\@textcolor ...otect \leavevmode {\color #1{#2}#3}
-                                                  
-l.132 \end{frame}
-                 
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Missing $ inserted.
-<inserted text> 
-                $
-l.132 \end{frame}
-                 
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.132 \end{frame}
-                 
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.132 \end{frame}
-                 
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-
-Overfull \hbox (216.86082pt too wide) has occurred while \output is active
- [][]  \OT1/cmss/m/n/6 ([])  
- []
-
-
-Overfull \hbox (4.81866pt too wide) has occurred while \output is active
- [] [] 
- []
-
-[8
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 209.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 209.
+(pdftex.def)             Requested size: 11.9501pt x 11.57845pt.
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 209.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
+ [8
 
 ]
-Overfull \hbox (216.86082pt too wide) in paragraph at lines 143--143
- [][]  \OT1/cmss/m/n/6 ([])  
- []
-
-
-Overfull \hbox (4.81866pt too wide) in paragraph at lines 143--143
- [] [] 
- []
-
-
-Overfull \hbox (216.86082pt too wide) has occurred while \output is active
- [][]  \OT1/cmss/m/n/6 ([])  
- []
-
-
-Overfull \hbox (4.81866pt too wide) has occurred while \output is active
- [] [] 
- []
-
-[9
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 220.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 220.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
+ [9
 
 ]
-Overfull \hbox (216.86082pt too wide) in paragraph at lines 149--149
- [][]  \OT1/cmss/m/n/6 ([])  
- []
-
-
-Overfull \hbox (4.81866pt too wide) in paragraph at lines 149--149
- [] [] 
- []
-
-! Missing $ inserted.
-<inserted text> 
-                $
-l.149 \end{frame}
-                 
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Extra }, or forgotten $.
-<recently read> \egroup 
-                        
-l.149 \end{frame}
-                 
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Extra }, or forgotten $.
-\@textcolor ...otect \leavevmode {\color #1{#2}#3}
-                                                  
-l.149 \end{frame}
-                 
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Missing $ inserted.
-<inserted text> 
-                $
-l.149 \end{frame}
-                 
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.149 \end{frame}
-                 
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.149 \end{frame}
-                 
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-
-Overfull \hbox (216.86082pt too wide) has occurred while \output is active
- [][]  \OT1/cmss/m/n/6 ([])  
- []
-
-
-Overfull \hbox (4.81866pt too wide) has occurred while \output is active
- [] [] 
- []
-
-[10
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 226.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 226.
+(pdftex.def)             Requested size: 11.9501pt x 11.57845pt.
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 226.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
+ [10
 
 ]
-Overfull \hbox (216.86082pt too wide) in paragraph at lines 159--159
- [][]  \OT1/cmss/m/n/6 ([])  
- []
-
-
-Overfull \hbox (4.81866pt too wide) in paragraph at lines 159--159
- [] [] 
- []
-
-! Missing $ inserted.
-<inserted text> 
-                $
-l.159 \end{frame}
-                 
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Extra }, or forgotten $.
-<recently read> \egroup 
-                        
-l.159 \end{frame}
-                 
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Extra }, or forgotten $.
-\@textcolor ...otect \leavevmode {\color #1{#2}#3}
-                                                  
-l.159 \end{frame}
-                 
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-! Missing $ inserted.
-<inserted text> 
-                $
-l.159 \end{frame}
-                 
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.159 \end{frame}
-                 
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-! Missing } inserted.
-<inserted text> 
-                }
-l.159 \end{frame}
-                 
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-
-Overfull \hbox (216.86082pt too wide) has occurred while \output is active
- [][]  \OT1/cmss/m/n/6 ([])  
- []
-
-
-Overfull \hbox (4.81866pt too wide) has occurred while \output is active
- [] [] 
- []
-
-[11
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 236.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 236.
+(pdftex.def)             Requested size: 11.9501pt x 11.57845pt.
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 236.
+(pdftex.def)             Requested size: 11.9501pt x 11.57845pt.
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 236.
+(pdftex.def)             Requested size: 11.9501pt x 11.57845pt.
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 236.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
+ [11
 
 ]
-Overfull \hbox (216.86082pt too wide) in paragraph at lines 173--173
- [][]  \OT1/cmss/m/n/6 ([])  
- []
-
-
-Overfull \hbox (4.81866pt too wide) in paragraph at lines 173--173
- [] [] 
- []
-
-
-Overfull \hbox (216.86082pt too wide) has occurred while \output is active
- [][]  \OT1/cmss/m/n/6 ([])  
- []
-
-
-Overfull \hbox (4.81866pt too wide) has occurred while \output is active
- [] [] 
- []
-
-[12
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 250.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 250.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
+ [12
 
 ]
-Overfull \hbox (216.86082pt too wide) in paragraph at lines 185--185
- [][]  \OT1/cmss/m/n/6 ([])  
- []
-
-
-Overfull \hbox (4.81866pt too wide) in paragraph at lines 185--185
- [] [] 
- []
-
-
-Overfull \hbox (216.86082pt too wide) has occurred while \output is active
- [][]  \OT1/cmss/m/n/6 ([])  
- []
-
-
-Overfull \hbox (4.81866pt too wide) has occurred while \output is active
- [] [] 
- []
-
-[13
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 262.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
+File: assets/recycle_icon.png Graphic file (type png)
+<use assets/recycle_icon.png>
+Package pdftex.def Info: assets/recycle_icon.png  used on input line 262.
+(pdftex.def)             Requested size: 7.11317pt x 6.88718pt.
+ [13
 
 ]
 \tf@nav=\write6
@@ -1508,27 +1176,30 @@ Package rerunfilecheck Info: File `apresentacao.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 23273 strings out of 468958
- 450108 string characters out of 5454596
- 842405 words of memory out of 5000000
- 52001 multiletter control sequences out of 15000+600000
- 640344 words of font info for 84 fonts, out of 8000000 for 9000
+ 26389 strings out of 468958
+ 517651 string characters out of 5454596
+ 927366 words of memory out of 5000000
+ 55083 multiletter control sequences out of 15000+600000
+ 642099 words of font info for 90 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 101i,16n,107p,423b,629s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 101i,18n,107p,423b,924s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </home/gustavo/.texlive2026/texmf-var/fonts/pk/ljfour/jknappen/ec/tcss0600.6
-00pk></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><
-/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></usr/s
-hare/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss12.pfb></usr/share/t
-exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></usr/share/texlive/
-texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb></usr/share/texlive/texm
-f-dist/fonts/type1/public/amsfonts/cm/cmssi10.pfb></usr/share/texlive/texmf-dis
-t/fonts/type1/public/amsfonts/cm/cmssi8.pfb></usr/share/texlive/texmf-dist/font
-s/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type
-1/public/amsfonts/cm/cmtt10.pfb>
-Output written on apresentacao.pdf (13 pages, 128036 bytes).
+00pk> </home/gustavo/.texlive2026/texmf-var/fonts/pk/ljfour/jknappen/ec/tcss080
+0.600pk> </home/gustavo/.texlive2026/texmf-var/fonts/pk/ljfour/jknappen/ec/tcss
+1000.600pk></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10
+.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss12.pfb><
+/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></usr/sh
+are/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss9.pfb></usr/share/tex
+live/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb></usr/share/texlive
+/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi10.pfb></usr/share/texlive/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist
+/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmtt8.pfb>
+Output written on apresentacao.pdf (13 pages, 218165 bytes).
 PDF statistics:
- 197 PDF objects out of 1000 (max. 8388607)
- 127 compressed objects within 2 object streams
+ 161 PDF objects out of 1000 (max. 8388607)
+ 112 compressed objects within 2 object streams
  27 named destinations out of 1000 (max. 500000)
- 127 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 53 words of extra memory for PDF output out of 10000 (max. 10000000)
 
