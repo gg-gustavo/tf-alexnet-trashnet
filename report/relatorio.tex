@@ -12,12 +12,8 @@
 
 \input{numeros}
 
-% Macro de figura com fallback (arquivo ainda não gerado -> caixa de aviso)
-\newcommand{\FigIfExists}[3][width=0.9\linewidth]{%
-  \IfFileExists{#2}{\includegraphics[#1]{#2}}{%
-    \fbox{\parbox[c][4.5cm][c]{0.85\linewidth}{\centering \textcolor{red}{Figura pendente: \texttt{#2}}}%
-    \captionsetup{skip=2pt}}}%
-}
+% Figura com fallback (arquivo ainda não gerado -> caixa discreta)
+\newcommand{\FigIf}[3]{\begin{figure}[htbp]\centering\IfFileExists{#1}{\includegraphics[width=\linewidth]{#1}}{\fbox{\parbox[c][4.5cm][c]{0.85\linewidth}{\centering\small\textcolor{gray}{[figura pendente: {\ttfamily\detokenize{#1}}]}}}}\caption{#2}\label{#3}\end{figure}}
 
 \begin{document}
 
@@ -133,6 +129,7 @@ minoritária -- o que motivou o uso de split estratificado e a adoção do F1-ma
 como métrica primária, além da acurácia.
 
 \subsection{Preparação dos dados}
+\FigIf{../results/figures/dataset_examples.png}{Exemplos de imagens do TrashNet, uma por classe.}{fig:dataset}
 As imagens foram redimensionadas para $224 \times 224 \times 3$, entrada natural da
 AlexNet. No treinamento aplicou-se aumento de dados (\textit{random resized crop}
 com escala 0,7--1,0, espelhamento horizontal, rotação de até $15^\circ$ e jitter de
@@ -224,13 +221,7 @@ para superfícies de materiais.
 \end{tabular}
 \end{table}
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{curves_comparison.png}
-\caption{Curvas de acurácia e perda por época (treino e validação) para as três
-estratégias principais.}
-\label{fig:curvas}
-\end{figure}
+\FigIf{../results/figures/curves_comparison.png}{Curvas de acurácia e perda por época (treino e validação) para as três estratégias principais.}{fig:curvas}
 
 \subsection{Ablação}
 A remoção do \textit{dropout} (\texttt{scratch\_nodropout}) resultou em acurácia
@@ -251,6 +242,9 @@ A Tabela~\ref{tab:robustez} mostra o efeito das perturbações no melhor modelo.
 
 \subsection{Interpretação}
 % TODO: comentários com referência às figuras de interp (filtros, ativações, Grad-CAM, t-SNE)
+\FigIf{../results/figures/interp/filters.png}{Filtros aprendidos na primeira camada convolucional do melhor modelo.}{fig:filtros}
+\FigIf{../results/figures/interp/grad_cam_1.png}{Grad-CAM: regiões de maior ativação para predições do melhor modelo.}{fig:gradcam}
+\FigIf{../results/figures/interp/tsne.png}{Projeção t-SNE das características da penúltima camada (conjunto de teste).}{fig:tsne}
 
 \section{Conclusão}
 % TODO: escrever após resultados
