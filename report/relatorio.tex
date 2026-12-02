@@ -222,14 +222,29 @@ para superfícies de materiais.
 
 \subsection{Ablação}
 A remoção do \textit{dropout} (\texttt{scratch\_nodropout}) resultou em acurácia
-de \ResScratchNoDropAcc\%, enquanto a inserção de \textit{batch normalization}
-(\texttt{scratch\_batchnorm}) atingiu \ResScratchBNAcc\%.
-% TODO: comentário final conforme resultado: BN acelera convergência mas não
-% compensa falta de dados; dropout removal agrava overfitting.
+de \ResScratchNoDropAcc\% contra \ResScratchAcc\% da rede do zero completa
+($-1{,}6$ p.p.), confirmando o papel do \textit{dropout} como regularizador
+essencial nesse regime de poucos dados: sem ele, a rede memoriza mais rápido o
+conjunto de treinamento e generaliza pior. A inserção de \textit{batch
+normalization} (\texttt{scratch\_batchnorm}) elevou a acurácia para
+\ResScratchBNAcc\% ($+4{,}5$ p.p.) com convergência mais rápida (parada
+antecipada na época 10 contra 15), embora ainda distante das variantes com
+pesos da ImageNet. Em conjunto, a ablação indica que melhorias de
+otimização/estabilização ajudam, mas não substituem a reutilização de
+características pré-treinadas quando o conjunto de treinamento é pequeno.
 
 \subsection{Robustez}
-A Tabela~\ref{tab:robustez} mostra o efeito das perturbações no melhor modelo.
-% TODO: comentários após rodar robustness
+A Tabela~\ref{tab:robustez} mostra o efeito das perturbações no melhor modelo
+(\texttt{finetune}). As perturbações geométricas e de captura são bem
+toleradas: desfoque leve ($r=1$), rotações de $5^\circ$ e $15^\circ$ e
+desfoque moderado alteram a acurácia em menos de $2$ p.p., e variação de
+brilho custa até $3{,}7$ p.p. Já as degradações estruturais são severas: ruído
+gaussiano reduz a acurácia em $18{,}7$ p.p. ($\sigma=0{,}05$) e $36{,}1$ p.p.
+($\sigma=0{,}15$), e a oclusão central de 20\% da imagem derruba o modelo em
+$27{,}6$ p.p. O padrão sugere que a rede se apoia em texturas locais do
+material (robustas a geometria e iluminação), mas não aprendeu a buscar
+evidências fora da região central, e que ruído de alta frequência corrompe
+justamente as texturas usadas como evidência.
 \begin{table}[htbp]
 \centering
 \caption{Acurácia do melhor modelo sob perturbações (conjunto de teste).}
@@ -238,13 +253,45 @@ A Tabela~\ref{tab:robustez} mostra o efeito das perturbações no melhor modelo.
 \end{table}
 
 \subsection{Interpretação}
-% TODO: comentários com referência às figuras de interp (filtros, ativações, Grad-CAM, t-SNE)
-\FigIf{../results/figures/interp/filters.png}{Filtros aprendidos na primeira camada convolucional do melhor modelo.}{fig:filtros}
-\FigIf{../results/figures/interp/grad_cam_1.png}{Grad-CAM: regiões de maior ativação para predições do melhor modelo.}{fig:gradcam}
-\FigIf{../results/figures/interp/tsne.png}{Projeção t-SNE das características da penúltima camada (conjunto de teste).}{fig:tsne}
+Os filtros da primeira camada (Figura~\ref{fig:filtros}) reproduzem o
+repertório genérico esperado de pesos pré-treinados: detectores de bordas em
+diversas orientações, gradientes de cor e padrões de textura fina, diretamente
+reutilizáveis para superfícies de materiais. O Grad-CAM
+(Figura~\ref{fig:gradcam}) mostra que as predições se concentram sobre o
+próprio objeto -- em exemplares metálicos, o aro inferior e o rótulo da lata --
+com pouco vazamento para o fundo, o que é consistente com a sensibilidade à
+oclusão central observada na robustez. A projeção t-SNE das características da
+penúltima camada (Figura~\ref{fig:tsne}) revela agrupamentos bem separados para
+\textit{cardboard}, \textit{paper} e \textit{metal}, enquanto
+\textit{glass} e \textit{plastic} se sobrepõem parcialmente -- o mesmo par
+dominante na matriz de confusão (14 vidros classificados como metal e
+sobreposição glass--plastic), explicado por ambos serem contêineres
+transparentes/brilhantes fotografados em ângulos semelhantes.
+\FigIf{../results/figures/summary_bars.png}{Acurácia e F1-macro no conjunto de teste para as cinco configurações.}{fig:barras}
+\FigIf{../results/figures/confusion_finetune.png}{Matriz de confusão do melhor modelo (\texttt{finetune}) no conjunto de teste.}{fig:confusao}
+\FigIf{../results/figures/interp/filters_conv1.png}{Filtros aprendidos na primeira camada convolucional do melhor modelo.}{fig:filtros}
+\FigIf{../results/figures/interp/gradcam_classe0.png}{Grad-CAM: regiões de maior ativação para predições do melhor modelo.}{fig:gradcam}
+\FigIf{../results/figures/interp/tsne_features.png}{Projeção t-SNE das características da penúltima camada (conjunto de teste).}{fig:tsne}
 
 \section{Conclusão}
-% TODO: escrever após resultados
+Este trabalho apresentou um estudo experimental da AlexNet na classificação de
+resíduos recicláveis com o TrashNet, comparando estratégias de treinamento,
+componentes de arquitetura, robustez e interpretabilidade. O \textit{fine-tuning}
+parcial de pesos da ImageNet foi a melhor estratégia (acurácia de \ResBestAcc\%
+e F1-macro de \ResBestFone{} no teste, com 7 minutos de treinamento em CPU),
+seguida de perto pelo transfer learning congelado (\ResFrozenAcc\%); o treino
+do zero alcançou apenas \ResScratchAcc\%, evidenciando que, em conjuntos de
+poucas imagens, características genéricas pré-treinadas valem mais do que
+capacidade de ajuste completo. A ablação confirmou o \textit{dropout} como
+regularização indispensável ($-1{,}6$ p.p. sem ele) e mostrou que
+\textit{batch normalization} melhora o treino do zero ($+4{,}5$ p.p.) sem
+fechar essa lacuna. O modelo mostrou-se estável a rotação, desfoque e variação
+moderada de brilho, mas frágil a ruído e oclusão central; Grad-CAM e t-SNE
+indicaram predições apoiadas na textura do material e confusões estruturais
+entre contêineres transparentes (vidro $\times$ plástico), um alvo natural
+para trabalho futuro junto com classes minoritárias (\textit{trash}). Todo o
+código, os dados de execução e os artefatos de reprodução estão disponíveis em
+\url{https://github.com/gg-gustavo/tf-alexnet-trashnet}.
 
 \begin{thebibliography}{10}
 \bibitem{krizhevsky2012} A.~Krizhevsky, I.~Sutskever, and G.~E. Hinton, ``ImageNet

@@ -1,0 +1,96 @@
+======================================================================
+PIPELINE COMPLETO | device=cpu
+======================================================================
+[pipeline] dataset em: /home/gustavo/Documentos/Visão/Tfinal/tf-alexnet-trashnet/data/trashnet/dataset-resized
+[pipeline] splits: {'train': 1768, 'val': 379, 'test': 380} | classes: ['cardboard', 'glass', 'metal', 'paper', 'plastic', 'trash']
+[pipeline] frozen: já existe, pulando treino.
+
+>>> finetune (mode=finetune, epochs=10, lr=0.001)
+[finetune] params: 57.0M total / 55.1M treináveis
+[finetune] ep 1/10 | train loss 1.2912 acc 0.576 | val loss 0.9092 acc 0.699 | 43.5s
+[finetune] ep 2/10 | train loss 0.8589 acc 0.693 | val loss 0.9771 acc 0.694 | 44.5s
+[finetune] ep 3/10 | train loss 0.7342 acc 0.748 | val loss 0.8683 acc 0.712 | 43.3s
+[finetune] ep 4/10 | train loss 0.5974 acc 0.796 | val loss 0.6626 acc 0.768 | 48.1s
+[finetune] ep 5/10 | train loss 0.4884 acc 0.833 | val loss 0.7793 acc 0.765 | 45.2s
+[finetune] ep 6/10 | train loss 0.4467 acc 0.852 | val loss 0.9079 acc 0.770 | 47.3s
+[finetune] ep 7/10 | train loss 0.3736 acc 0.876 | val loss 0.7824 acc 0.744 | 47.7s
+[finetune] ep 8/10 | train loss 0.3268 acc 0.875 | val loss 0.9528 acc 0.757 | 42.4s
+[finetune] ep 9/10 | train loss 0.3250 acc 0.887 | val loss 0.8897 acc 0.768 | 42.0s
+[finetune] ep 10/10 | train loss 0.2525 acc 0.921 | val loss 0.8833 acc 0.794 | 42.3s
+[finetune] TEST acc=0.7737 f1=0.7553
+
+>>> scratch (mode=scratch, epochs=15, lr=0.0001)
+[scratch] params: 57.0M total / 57.0M treináveis
+[scratch] ep 1/15 | train loss 1.6675 acc 0.258 | val loss 1.5234 acc 0.406 | 53.0s
+[scratch] ep 2/15 | train loss 1.4573 acc 0.406 | val loss 1.4244 acc 0.383 | 54.2s
+[scratch] ep 3/15 | train loss 1.4413 acc 0.417 | val loss 1.3673 acc 0.435 | 55.0s
+[scratch] ep 4/15 | train loss 1.3498 acc 0.455 | val loss 1.3693 acc 0.475 | 54.7s
+[scratch] ep 5/15 | train loss 1.3143 acc 0.468 | val loss 1.2699 acc 0.536 | 50.6s
+[scratch] ep 6/15 | train loss 1.2766 acc 0.508 | val loss 1.2793 acc 0.488 | 53.6s
+[scratch] ep 7/15 | train loss 1.2028 acc 0.536 | val loss 1.2193 acc 0.520 | 51.0s
+[scratch] ep 8/15 | train loss 1.1669 acc 0.557 | val loss 1.2971 acc 0.517 | 50.5s
+[scratch] ep 9/15 | train loss 1.1304 acc 0.576 | val loss 1.0859 acc 0.586 | 47.8s
+[scratch] ep 10/15 | train loss 1.0670 acc 0.594 | val loss 1.1827 acc 0.583 | 48.0s
+[scratch] ep 11/15 | train loss 1.0717 acc 0.597 | val loss 1.0452 acc 0.615 | 50.7s
+[scratch] ep 12/15 | train loss 1.0061 acc 0.627 | val loss 1.0091 acc 0.641 | 50.0s
+[scratch] ep 13/15 | train loss 0.9685 acc 0.639 | val loss 0.9691 acc 0.662 | 50.9s
+[scratch] ep 14/15 | train loss 0.9237 acc 0.646 | val loss 1.0561 acc 0.609 | 51.1s
+[scratch] ep 15/15 | train loss 0.8620 acc 0.684 | val loss 1.0402 acc 0.609 | 50.6s
+[scratch] TEST acc=0.6079 f1=0.5803
+
+>>> scratch_nodropout (mode=scratch_nodropout, epochs=15, lr=0.0001)
+[scratch_nodropout] params: 57.0M total / 57.0M treináveis
+[scratch_nodropout] ep 1/15 | train loss 1.6746 acc 0.271 | val loss 1.5047 acc 0.398 | 50.4s
+[scratch_nodropout] ep 2/15 | train loss 1.4280 acc 0.422 | val loss 1.3935 acc 0.446 | 49.7s
+[scratch_nodropout] ep 3/15 | train loss 1.3274 acc 0.486 | val loss 1.3040 acc 0.475 | 52.9s
+[scratch_nodropout] ep 4/15 | train loss 1.2961 acc 0.506 | val loss 1.3253 acc 0.507 | 54.7s
+[scratch_nodropout] ep 5/15 | train loss 1.2146 acc 0.533 | val loss 1.2867 acc 0.522 | 52.9s
+[scratch_nodropout] ep 6/15 | train loss 1.2550 acc 0.519 | val loss 1.2481 acc 0.544 | 50.1s
+[scratch_nodropout] ep 7/15 | train loss 1.1345 acc 0.558 | val loss 1.1558 acc 0.562 | 50.1s
+[scratch_nodropout] ep 8/15 | train loss 1.0926 acc 0.586 | val loss 1.0673 acc 0.609 | 48.1s
+[scratch_nodropout] ep 9/15 | train loss 1.0270 acc 0.610 | val loss 1.2594 acc 0.575 | 48.7s
+[scratch_nodropout] ep 10/15 | train loss 1.0443 acc 0.608 | val loss 1.0595 acc 0.654 | 49.3s
+[scratch_nodropout] ep 11/15 | train loss 0.9773 acc 0.625 | val loss 1.0396 acc 0.617 | 49.0s
+[scratch_nodropout] ep 12/15 | train loss 0.9510 acc 0.643 | val loss 1.0996 acc 0.602 | 49.1s
+[scratch_nodropout] ep 13/15 | train loss 0.8768 acc 0.678 | val loss 0.9987 acc 0.636 | 48.9s
+[scratch_nodropout] ep 14/15 | train loss 0.9272 acc 0.656 | val loss 1.0092 acc 0.649 | 48.8s
+[scratch_nodropout] early stopping na época 14.
+[scratch_nodropout] TEST acc=0.5921 f1=0.5603
+
+>>> scratch_batchnorm (mode=scratch_batchnorm, epochs=15, lr=0.0001)
+[scratch_batchnorm] params: 57.0M total / 57.0M treináveis
+[scratch_batchnorm] ep 1/15 | train loss 1.5464 acc 0.400 | val loss 1.2431 acc 0.501 | 51.4s
+[scratch_batchnorm] ep 2/15 | train loss 1.3046 acc 0.511 | val loss 1.0835 acc 0.575 | 51.2s
+[scratch_batchnorm] ep 3/15 | train loss 1.1630 acc 0.559 | val loss 1.0580 acc 0.599 | 51.0s
+[scratch_batchnorm] ep 4/15 | train loss 1.0407 acc 0.623 | val loss 0.9924 acc 0.649 | 50.9s
+[scratch_batchnorm] ep 5/15 | train loss 1.0225 acc 0.632 | val loss 1.0989 acc 0.588 | 50.0s
+[scratch_batchnorm] ep 6/15 | train loss 0.9735 acc 0.639 | val loss 0.8173 acc 0.704 | 49.4s
+[scratch_batchnorm] ep 7/15 | train loss 0.9501 acc 0.650 | val loss 1.2718 acc 0.557 | 50.0s
+[scratch_batchnorm] ep 8/15 | train loss 0.8490 acc 0.675 | val loss 0.8534 acc 0.699 | 50.1s
+[scratch_batchnorm] ep 9/15 | train loss 0.8096 acc 0.703 | val loss 0.9018 acc 0.673 | 49.8s
+[scratch_batchnorm] ep 10/15 | train loss 0.7767 acc 0.724 | val loss 1.0211 acc 0.641 | 50.0s
+[scratch_batchnorm] early stopping na época 10.
+[scratch_batchnorm] TEST acc=0.6526 f1=0.6268
+
+[pipeline] melhor modelo base: finetune
+[robustez] ruído σ=0.05: acc 0.587 (Δ -0.187)
+[robustez] ruído σ=0.15: acc 0.413 (Δ -0.361)
+[robustez] blur r=1: acc 0.789 (Δ +0.016)
+[robustez] blur r=2: acc 0.763 (Δ -0.011)
+[robustez] rotação 5°: acc 0.792 (Δ +0.018)
+[robustez] rotação 15°: acc 0.782 (Δ +0.008)
+[robustez] brilho x0.6: acc 0.758 (Δ -0.016)
+[robustez] brilho x1.4: acc 0.737 (Δ -0.037)
+[robustez] oclusão 20%: acc 0.497 (Δ -0.276)
+
+======================================================================
+RESUMO FINAL
+              tag              mode  epochs     lr  test_acc  f1_macro  params_total_M  params_trainable_M  train_time_s
+           frozen            frozen       8 0.0010    0.7605    0.7231           57.03               54.56         312.1
+         finetune          finetune      10 0.0010    0.7737    0.7553           57.03               55.15         447.9
+          scratch           scratch      15 0.0001    0.6079    0.5803           57.03               57.03         773.8
+scratch_nodropout scratch_nodropout      14 0.0001    0.5921    0.5603           57.03               57.03         705.3
+scratch_batchnorm scratch_batchnorm      10 0.0001    0.6526    0.6268           57.03               57.03         505.2
+
+Artefatos em: /home/gustavo/Documentos/Visão/Tfinal/tf-alexnet-trashnet/results
+Tempo total: 42.3 min

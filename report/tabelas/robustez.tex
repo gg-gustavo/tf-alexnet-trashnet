@@ -1,18 +1,17 @@
-% Tabela de robustez — gerada a partir de results/metrics/robustness.csv
-% (placeholders XX até o run completo terminar)
+% GERADO por scripts/fill_report.py; não editar à mão
 \begin{tabular}{@{}lcc@{}}
 \toprule
 \textbf{Perturbação} & \textbf{Acurácia (\%)} & \textbf{$\Delta$ acurácia (p.p.)} \\
 \midrule
-sem perturbação          & XX,X & -- \\
-ruído gaussiano $\sigma=0{,}05$ & XX,X & XX,X \\
-ruído gaussiano $\sigma=0{,}15$ & XX,X & XX,X \\
-desfoque $r=1$           & XX,X & XX,X \\
-desfoque $r=2$           & XX,X & XX,X \\
-rotação $5^\circ$        & XX,X & XX,X \\
-rotação $15^\circ$       & XX,X & XX,X \\
-brilho $\times 0{,}6$    & XX,X & XX,X \\
-brilho $\times 1{,}4$    & XX,X & XX,X \\
-oclusão central 20\%     & XX,X & XX,X \\
+sem perturbação & 77,4 & -- \\
+ruído $\sigma$=0.05 & 58,7 & -18,7 \\
+ruído $\sigma$=0.15 & 41,3 & -36,1 \\
+blur r=1 & 78,9 & 1,6 \\
+blur r=2 & 76,3 & -1,1 \\
+rotação 5° & 79,2 & 1,8 \\
+rotação 15° & 78,2 & 0,8 \\
+brilho x0.6 & 75,8 & -1,6 \\
+brilho x1.4 & 73,7 & -3,7 \\
+oclusão 20\% & 49,7 & -27,6 \\
 \bottomrule
 \end{tabular}

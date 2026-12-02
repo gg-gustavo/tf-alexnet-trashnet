@@ -8,8 +8,8 @@ from pptx.enum.shapes import MSO_SHAPE, MSO_CONNECTOR
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.util import Inches, Pt
 
-ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "apresentacao.pptx"
+ROOT = Path(__file__).resolve().parent.parent
+OUT = Path(__file__).resolve().parent / "apresentacao.pptx"
 FOREST = "1B5E20"
 SLATE = "37474F"
 PAPER = "FAFAF7"
@@ -269,45 +269,49 @@ rich_lines(s, ["Hipótese (Yosinski et al., 2014): primeiras camadas são genér
 # 7 — Results table + placeholder
 s = base("Resultados: comparação das estratégias", 7)
 table(s, .78, 1.68, [2.25, 2.05, 2.1], [
-    ["Tag", "Acc (%)", "F1-macro"], ["frozen", "XX,X", "X,XXX"],
-    ["finetune", "XX,X", "X,XXX"], ["scratch", "XX,X", "X,XXX"]
+    ["Tag", "Acc (%)", "F1-macro"], ["frozen", "76,0", "0,723"],
+    ["finetune", "77,4", "0,755"], ["scratch", "60,8", "0,580"]
 ], row_h=.70, font_size=16)
 image_or_placeholder(s, "results/figures/curves_comparison.png", 7.55, 1.54, 4.95, 4.18)
 
 # 8 — Confusion matrix
 s = base("Resultados: erro por classe", 8)
-image_or_placeholder(s, "results/figures/confusion_best.png", 2.25, 1.42, 8.85, 4.85)
-# TODO: comentário principal (classes confundidas, ex. paper x cardboard)
+image_or_placeholder(s, "results/figures/confusion_finetune.png", 2.25, 1.30, 8.85, 4.55)
+rich_lines(s, ["Principais confusões: glass → metal (14) e glass/plastic se sobrepõem — contêineres",
+               "transparentes/brilhantes em ângulos semelhantes; trash sofre do desbalanceamento (20 amostras)"],
+           1.05, 6.02, 11.3, 15, .78)
 
 # 9 — Ablation
 s = base("Ablação", 9)
-rich_lines(s, ["scratch_nodropout: remover dropout → XX,X% (efeito no overfitting?)",
-               "scratch_batchnorm: inserir batch norm → XX,X% (convergência mais rápida?)"], .88, 1.65, 11.7, 20, 1.10)
-# TODO: conclusão da ablação em uma frase
+rich_lines(s, ["scratch_nodropout: remover dropout → 59,2%  (−1,6 p.p.: dropout é essencial contra overfitting)",
+               "scratch_batchnorm: inserir batch norm → 65,3%  (+4,5 p.p., convergência mais rápida — época 10)",
+               "Melhorar a otimização não substitui reutilizar características da ImageNet em base pequena"],
+           .88, 1.65, 11.7, 19, 1.10)
 
 # 10 — Robustness
 s = base("Robustez", 10)
-image_or_placeholder(s, "results/figures/robustness_table.png", 2.15, 1.48, 9.0, 4.75)
-# TODO: perturbação mais crítica; oclusão x iluminação
+image_or_placeholder(s, "results/figures/robustness.png", 2.15, 1.28, 9.0, 4.45)
+rich_lines(s, ["Estável a rotação/desfoque/brilho (< 4 p.p.); crítico: ruído (−36 p.p. em σ=0,15) e oclusão central (−28 p.p.)"],
+           1.15, 6.05, 11.0, 15, .78)
 
 # 11 — Interpretation gallery
 s = base("Interpretação: o que a rede olha?", 11)
-gallery = [("results/figures/interp/filters.png", "Filtros 1ª conv"),
-           ("results/figures/interp/grad_cam_1.png", "Grad-CAM"),
-           ("results/figures/interp/tsne.png", "t-SNE")]
+gallery = [("results/figures/interp/filters_conv1.png", "Filtros 1ª conv"),
+           ("results/figures/interp/gradcam_classe0.png", "Grad-CAM"),
+           ("results/figures/interp/tsne_features.png", "t-SNE")]
 for i, (path, caption) in enumerate(gallery):
     x = .65 + i * 4.22
     image_or_placeholder(s, path, x, 1.58, 3.82, 3.72)
     textbox(s, caption, x, 5.43, 3.82, .35, size=13, color=SLATE, bold=True, align=PP_ALIGN.CENTER)
-# TODO: comentário ligando ativações às confusões
+rich_lines(s, ["Grad-CAM foca no próprio objeto (aro/rótulo do metal); t-SNE: cardboard/paper/metal separados, glass×plastic sobrepostos"],
+           .75, 5.92, 12.0, 15, .78)
 
 # 12 — Conclusions
 s = base("Conclusões", 12)
-# TODO: preencher com resultados finais
-rich_lines(s, ["Transfer learning supera o treino do zero em base pequena",
-               "Dropout foi essencial; batch norm acelera mas não compensa dados",
-               "Modelo é estável a iluminação, sensível a oclusão central",
-               "Grad-CAM mostra foco na textura do material, não no fundo"], .86, 1.48, 11.75, 19, .91)
+rich_lines(s, ["Fine-tuning parcial venceu: 77,4% acc / F1 0,755 — frozen 76,0%, do zero apenas 60,8%",
+               "Dropout essencial (−1,6 p.p. sem ele); batch norm ajuda o treino do zero (+4,5 p.p.) sem fechar a lacuna",
+               "Robusto a rotação/desfoque/brilho; frágil a ruído (−36 p.p.) e oclusão central (−28 p.p.)",
+               "Grad-CAM: predições apoiadas na textura do material; confusão estrutural vidro × plástico"], .86, 1.48, 11.75, 19, .91)
 textbox(s, "Código e resultados: github.com/gg-gustavo/tf-alexnet-trashnet", .95, 5.72, 11.3, .42, size=15, color=FOREST, bold=True, align=PP_ALIGN.CENTER)
 
 # 13 — References

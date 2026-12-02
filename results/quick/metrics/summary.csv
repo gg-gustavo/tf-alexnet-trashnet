@@ -1,0 +1,6 @@
+tag,mode,epochs,lr,test_acc,f1_macro,params_total_M,params_trainable_M,train_time_s
+frozen,frozen,3,0.001,0.5333,0.4896,57.03,54.56,37.9
+finetune,finetune,3,0.001,0.5556,0.4214,57.03,55.15,39.1
+scratch,scratch,3,0.0001,0.2667,0.126,57.03,57.03,43.5
+scratch_nodropout,scratch_nodropout,3,0.0001,0.2222,0.0606,57.03,57.03,43.9
+scratch_batchnorm,scratch_batchnorm,3,0.0001,0.3333,0.2789,57.03,57.03,45.3
