@@ -311,7 +311,6 @@ rich_lines(s, ["Fine-tuning parcial venceu: 77,4% acc / F1 0,755 — frozen 76,0
                "Dropout essencial (−1,6 p.p. sem ele); batch norm ajuda o treino do zero (+4,5 p.p.) sem fechar a lacuna",
                "Robusto a rotação/desfoque/brilho; frágil a ruído (−36 p.p.) e oclusão central (−28 p.p.)",
                "Grad-CAM: predições apoiadas na textura do material; confusão estrutural vidro × plástico"], .86, 1.48, 11.75, 19, .91)
-textbox(s, "Código e resultados: github.com/gg-gustavo/tf-alexnet-trashnet", .95, 5.72, 11.3, .42, size=15, color=FOREST, bold=True, align=PP_ALIGN.CENTER)
 
 # 13 — References
 s = base("Referências", 13)
@@ -329,19 +328,14 @@ rect(s, 0, 0, W, H, "FFFFFF")
 rect(s, 0, 0, W, .10, FOREST)
 rect(s, 0, H-.10, W, .10, FOREST)
 textbox(s, "♻", 5.97, 1.30, 1.4, 1.2, size=54, color=FOREST, align=PP_ALIGN.CENTER)
-textbox(s, "Repositório do trabalho", .8, 2.55, 11.73, .6, size=26, color=SLATE, align=PP_ALIGN.CENTER)
-textbox(s, "Código, relatório (PDF), dataset, resultados e slides:", .8, 3.35, 11.73, .45, size=16, color=MUTED, align=PP_ALIGN.CENTER)
+textbox(s, "O repositório do trabalho está em:", .8, 2.75, 11.73, .6, size=26, color=SLATE, align=PP_ALIGN.CENTER)
 textbox(s, "github.com/gg-gustavo/tf-alexnet-trashnet", .8, 4.05, 11.73, .95, size=36, color=FOREST, bold=True, align=PP_ALIGN.CENTER)
 textbox(s, "14  /  15", 11.52, 7.05, 1.1, .23, size=9, color=MUTED, align=PP_ALIGN.RIGHT)
 
 # 15 — Obrigado (fundo verde)
 s = prs.slides.add_slide(blank)
 rect(s, 0, 0, W, H, FOREST)
-textbox(s, "♻", 5.87, 1.55, 1.6, 1.3, size=64, color="FFFFFF", align=PP_ALIGN.CENTER)
-textbox(s, "Obrigado!", .8, 3.05, 11.73, 1.3, size=66, color="FFFFFF", bold=True, align=PP_ALIGN.CENTER)
-textbox(s, "Gustavo Gabriel Ripka  ·  Arthur Barreto Godoi  ·  Bruno Vila Lobus", .8, 4.55, 11.73, .5, size=19, color="D7DDD6", align=PP_ALIGN.CENTER)
-textbox(s, "Visão Computacional — UFPR", .8, 5.15, 11.73, .4, size=14, color="D7DDD6", align=PP_ALIGN.CENTER)
-textbox(s, "Perguntas?", .8, 6.15, 11.73, .5, size=20, color=AMBER, bold=True, align=PP_ALIGN.CENTER)
+textbox(s, "Obrigado!", .8, 3.15, 11.73, 1.4, size=72, color="FFFFFF", bold=True, align=PP_ALIGN.CENTER)
 textbox(s, "15  /  15", 11.52, 7.05, 1.1, .23, size=9, color="D7DDD6", align=PP_ALIGN.RIGHT)
 
 prs.save(OUT)
