@@ -79,9 +79,9 @@ def base(title=None, number=1, plain=False):
             rect(s, 1.20, 1.02, 11.45, .018, MIST)
         rect(s, .52, 7.13, 12.28, .018, MIST)
         textbox(s, "♻  Trabalho Final · Visão Computacional", .58, 7.16, 7.1, .23, size=9, color=MUTED)
-        textbox(s, f"{number:02d}  /  13", 11.52, 7.15, 1.1, .23, size=9, color=MUTED, align=PP_ALIGN.RIGHT)
+        textbox(s, f"{number:02d}  /  15", 11.52, 7.15, 1.1, .23, size=9, color=MUTED, align=PP_ALIGN.RIGHT)
         rect(s, .52, 7.46, 12.28, .04, MIST)
-        rect(s, .52, 7.46, 12.28 * number / 13, .04, FOREST)
+        rect(s, .52, 7.46, 12.28 * number / 15, .04, FOREST)
     return s
 
 
@@ -321,6 +321,28 @@ rich_lines(s, ["Krizhevsky, Sutskever, Hinton. ImageNet Classification with Deep
                "Yosinski et al. How Transferable Are Features in Deep Neural Networks? NIPS 2014.",
                "Selvaraju et al. Grad-CAM. ICCV 2017.",
                "van der Maaten, Hinton. Visualizing Data using t-SNE. JMLR 2008."], .78, 1.40, 11.95, 15, .76)
+
+
+# 14 — Link do repositorio (fundo branco, texto verde centrado)
+s = prs.slides.add_slide(blank)
+rect(s, 0, 0, W, H, "FFFFFF")
+rect(s, 0, 0, W, .10, FOREST)
+rect(s, 0, H-.10, W, .10, FOREST)
+textbox(s, "♻", 5.97, 1.30, 1.4, 1.2, size=54, color=FOREST, align=PP_ALIGN.CENTER)
+textbox(s, "Repositório do trabalho", .8, 2.55, 11.73, .6, size=26, color=SLATE, align=PP_ALIGN.CENTER)
+textbox(s, "Código, relatório (PDF), dataset, resultados e slides:", .8, 3.35, 11.73, .45, size=16, color=MUTED, align=PP_ALIGN.CENTER)
+textbox(s, "github.com/gg-gustavo/tf-alexnet-trashnet", .8, 4.05, 11.73, .95, size=36, color=FOREST, bold=True, align=PP_ALIGN.CENTER)
+textbox(s, "14  /  15", 11.52, 7.05, 1.1, .23, size=9, color=MUTED, align=PP_ALIGN.RIGHT)
+
+# 15 — Obrigado (fundo verde)
+s = prs.slides.add_slide(blank)
+rect(s, 0, 0, W, H, FOREST)
+textbox(s, "♻", 5.87, 1.55, 1.6, 1.3, size=64, color="FFFFFF", align=PP_ALIGN.CENTER)
+textbox(s, "Obrigado!", .8, 3.05, 11.73, 1.3, size=66, color="FFFFFF", bold=True, align=PP_ALIGN.CENTER)
+textbox(s, "Gustavo Gabriel Ripka  ·  Arthur Barreto Godoi  ·  Bruno Vila Lobus", .8, 4.55, 11.73, .5, size=19, color="D7DDD6", align=PP_ALIGN.CENTER)
+textbox(s, "Visão Computacional — UFPR", .8, 5.15, 11.73, .4, size=14, color="D7DDD6", align=PP_ALIGN.CENTER)
+textbox(s, "Perguntas?", .8, 6.15, 11.73, .5, size=20, color=AMBER, bold=True, align=PP_ALIGN.CENTER)
+textbox(s, "15  /  15", 11.52, 7.05, 1.1, .23, size=9, color="D7DDD6", align=PP_ALIGN.RIGHT)
 
 prs.save(OUT)
 print(f"Wrote {OUT} ({len(prs.slides)} slides)")
