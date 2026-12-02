@@ -215,7 +215,7 @@ rich_lines(s, ["≈ 2.500 imagens, fundo de tabuleiro branco",
                "6 classes: cardboard, glass, metal, paper, plastic, trash",
                "Desbalanceado → F1-macro como métrica primária",
                "Split estratificado 70/15/15 (semente fixa)"], .76, 1.48, 5.65, 18, .91)
-image_or_placeholder(s, "dataset_examples.png", 6.82, 1.47, 5.65, 4.4)
+image_or_placeholder(s, "results/figures/dataset_examples.png", 6.82, 1.47, 5.65, 4.4)
 
 # 5 — Architecture with native editable shapes
 s = base("Arquitetura: AlexNet", 5)
@@ -277,9 +277,8 @@ image_or_placeholder(s, "results/figures/curves_comparison.png", 7.55, 1.54, 4.9
 # 8 — Confusion matrix
 s = base("Resultados: erro por classe", 8)
 image_or_placeholder(s, "results/figures/confusion_finetune.png", 2.25, 1.30, 8.85, 4.55)
-rich_lines(s, ["Principais confusões: glass → metal (14) e glass/plastic se sobrepõem — contêineres",
-               "transparentes/brilhantes em ângulos semelhantes; trash sofre do desbalanceamento (20 amostras)"],
-           1.05, 6.02, 11.3, 15, .78)
+rich_lines(s, ["Principais confusões: glass → metal (14) e glass × plastic — contêineres transparentes em ângulos semelhantes; trash sofre com o desbalanceamento (20 amostras)"],
+           .78, 6.15, 11.9, 14, .62)
 
 # 9 — Ablation
 s = base("Ablação", 9)

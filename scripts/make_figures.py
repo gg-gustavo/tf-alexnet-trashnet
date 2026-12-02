@@ -46,16 +46,16 @@ PT = {"cardboard": "papelão", "glass": "vidro", "metal": "metal",
 splits = json.loads((ROOT / "results" / "splits.json").read_text())
 test_files = splits["files"]["test"]
 
-fig, axes = plt.subplots(1, 6, figsize=(11, 2.4))
+fig, axes = plt.subplots(2, 3, figsize=(7.7, 6.0))
 picked = set()
-for ax, cls in zip(axes, classes):
+for ax, cls in zip(axes.flat, classes):
     path = next(f for f in test_files if f"/{cls}/" in f and f not in picked)
     picked.add(path)
     ax.imshow(plt.imread(path))
-    ax.set_title(PT[cls], fontsize=10, color=SLATE)
+    ax.set_title(PT[cls], fontsize=11, color=SLATE)
     ax.axis("off")
 fig.tight_layout()
-fig.savefig(FIG / "dataset_examples.png", dpi=150, bbox_inches="tight")
+fig.savefig(FIG / "dataset_examples.png", dpi=150)
 plt.close(fig)
 print("dataset_examples.png ok")
 
