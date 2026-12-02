@@ -14,7 +14,7 @@ https://docs.google.com/presentation/d/1EVsp1xw9HODtIvE6vZXoppaJWiwjffSu5-4Dv1-C
 **S1 — Título**
 Estudo Experimental da AlexNet na Classificação de Lixo Reciclável
 Trabalho Final — Visão Computacional
-Gustavo Gabriel Ripka · Arthur Barreto Godoi · Bruno Vila Lobos
+Gustavo Gabriel Ripka · Arthur Barreto Godoi · Bruno Vila Lobus
 Departamento de Informática, UFPR — Dezembro 2026
 
 **S2 — Motivação**

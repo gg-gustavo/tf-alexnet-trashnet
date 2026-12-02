@@ -37,6 +37,6 @@ descritos no `report/relatorio.tex` (Seção de Metodologia).
 
 ## Autores
 
-- Gustavo Gabriel Ripka — GRR20203935
-- Arthur Barreto Godoi — GRR20224377
-- Bruno Vila Lobos — GRR (a completar)
+- Gustavo Gabriel Ripka
+- Arthur Barreto Godoi
+- Bruno Vila Lobus

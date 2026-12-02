@@ -186,7 +186,7 @@ else:
 textbox(s, "TRABALHO FINAL · VISÃO COMPUTACIONAL", 3.45, 1.05, 8.9, .35, size=14, color=AMBER, bold=True)
 textbox(s, "Estudo Experimental da AlexNet\nna Classificação de Lixo Reciclável", 3.42, 1.57, 9.1, 1.48, size=32, color=FOREST, bold=True)
 textbox(s, "Trabalho Final — Visão Computacional", 3.45, 3.20, 8.5, .45, size=21, color=SLATE)
-textbox(s, "Gustavo Gabriel Ripka  ·  Arthur Barreto Godoi  ·  Bruno Vila Lobos", 3.45, 4.15, 8.8, .46, size=16, color=SLATE)
+textbox(s, "Gustavo Gabriel Ripka  ·  Arthur Barreto Godoi  ·  Bruno Vila Lobus", 3.45, 4.15, 8.8, .46, size=16, color=SLATE)
 textbox(s, "Departamento de Informática\nUniversidade Federal do Paraná — UFPR", 3.45, 4.75, 7.8, .68, size=14, color=MUTED)
 textbox(s, "Dezembro de 2026", 3.45, 5.68, 6.0, .35, size=14, color=MUTED)
 
